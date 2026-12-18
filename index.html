@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draf website MADAH</title>
+<meta name="claude:search" content="Draf laman web sebuah madrasah: sejarah, dakwah, kelas pengajian empat peringkat, jadual kuliah mingguan mengikut hari dan penceramah, jadual pengajian harian, pengumuman terkini, poster ceramah bulanan dan mingguan, program khas, ahli syura, galeri premis dan maklumat hubungan. Kepala hitam dan bahagian depan bergambar bangunan dengan lapisan gelap, diikuti bahagian isi yang cerah dengan tajuk serif emas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#bd9e68;--gold2:#d9bd85;--goldt:#8a6f3e;--bg:#ffffff;--alt:#f6f5f2;--card:#ffffff;--line:#e6e1d8;--ink:#252930;--mute:#4f5560;--head:#bd9e68}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.15;margin:0}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:700}
+h2{font-size:clamp(32px,4vw,46px);color:var(--gold);text-align:center}
+h2::after{content:"";display:block;width:100px;height:3px;background:#cfcfcf;margin:18px auto 0}
+.band>.wrap>.lead,.band .wrap>.lead{margin-inline:auto;text-align:center}
+.two h2,.contact h2{text-align:left}.two h2::after,.contact h2::after{margin-left:0}.two .lead,.contact .lead{text-align:left;margin-left:0}
+h3{font-size:19px}
+.ar{font-family:Amiri,serif}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,88px);padding-inline:max(5vw,16px)}
+.alt{background:var(--alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23bd9e68' stroke-opacity='.10' stroke-width='1.5'%3E%3Cpath d='M60 10l14 36 36 14-36 14-14 36-14-36-36-14 36-14z'/%3E%3Crect x='32' y='32' width='56' height='56' transform='rotate(45 60 60)'/%3E%3Crect x='32' y='32' width='56' height='56'/%3E%3C/g%3E%3C/svg%3E")}
+.lead{color:var(--mute);max-width:62ch;margin:12px 0 28px}
+.draft{background:var(--gold);color:#1a1400;text-align:center;font-size:14px;padding:8px 16px;font-weight:500}
+.top{background:var(--alt);color:var(--mute);font-size:15px;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.top a{text-decoration:none;color:var(--goldt);font-weight:600}.top a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:#fff;padding-inline:max(5vw,16px);border-bottom:3px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:80px}
+.brand{flex:none;display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:60px;width:auto}
+.brand b{font-family:Montserrat;font-size:18px;color:var(--ink);display:block;white-space:nowrap;line-height:1.15}
+.brand small{color:var(--goldt);font-size:15px}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px}
+@media(max-width:1200px){nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}}
+nav a{flex:none;text-decoration:none;font:600 15px Montserrat,sans-serif;text-transform:uppercase;padding:10px 8px;border-radius:6px;white-space:nowrap;color:var(--ink)}
+nav a:hover{color:var(--goldt);background:var(--alt)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;font-family:Montserrat;font-size:16px;border:2px solid transparent}
+.btn.gold{background:var(--gold);color:#140f00}
+.btn.line{border-color:var(--gold);color:#fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media(max-width:1600px){.hdrbtn{display:none}}
+@media(min-width:1201px) and (max-width:1360px){nav a{padding:10px 6px;font-size:14.5px}header .wrap{gap:12px}}
+@media(max-width:980px){header .wrap{flex-wrap:wrap;padding-block:8px}nav{margin-left:0;width:100%}}
+.hero{position:relative;overflow:hidden;background:#120d09;color:#fff;padding-inline:max(5vw,16px)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.25));pointer-events:none}
+.hero .wrap{position:relative;z-index:1;min-height:clamp(480px,70vh,640px);display:flex;flex-direction:column;justify-content:center;padding-block:56px}
+.hero .ar{font-size:clamp(36px,4.4vw,54px);color:var(--gold2);line-height:1.3}
+.hero h1{font-size:clamp(40px,5.4vw,62px);margin:6px 0 18px}
+.hero p{font-size:20px;color:#ece6da;max-width:46ch;margin:0 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.next{display:inline-block;align-self:flex-start;margin-top:28px;background:rgba(0,0,0,.6);border:1px solid var(--gold);border-radius:14px;padding:14px 20px}
+.next small{color:var(--gold2);display:block;font-size:14px}.next b{font-family:Montserrat;display:block;font-size:18px;margin:2px 0}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.quick a:hover{border-color:var(--gold)}
+.quick svg{width:40px;height:40px;color:var(--gold)}
+.quick h3{margin:12px 0 6px;color:var(--ink)}.quick p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:900px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.quick{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.pill{display:inline-block;border:1px solid var(--gold);color:var(--goldt);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+.facts{display:grid;gap:14px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.facts b{font-family:Montserrat;color:var(--goldt);display:block;margin-bottom:4px}
+.facts p{margin:0;color:var(--mute);font-size:16px}
+.todo{color:#767c86;font-size:15px;font-style:italic}
+.sched{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.day h3{background:#000;color:#fff;font-size:16px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.day.today h3{background:var(--gold);color:#140f00}
+.slot{padding:10px 12px;border-top:1px solid var(--line);font-size:15px}
+.slot:first-of-type{border-top:0}
+.slot small{display:block;color:var(--goldt);font-size:14px}
+.slot b{display:block;font-weight:600;color:var(--ink)}
+@media(max-width:1000px){.sched{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.pray{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px}
+.pray div{border-radius:12px;background:var(--card);border:1px solid var(--line);padding:14px;text-align:center}
+.pray div.on{background:#000;color:#fff;border-color:var(--gold)}
+.pray span{display:block;font-size:15px;opacity:.85}.pray b{font-family:Montserrat;font-size:26px}
+@media(max-width:700px){.pray{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ppl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.ppl div{text-align:center}
+.ppl i{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 10px;border-radius:50%;background:#000;color:var(--gold2);font:700 26px Montserrat;font-style:normal;border:2px solid var(--gold)}
+.ppl b{display:block;font-family:Montserrat;font-size:16px}
+@media(max-width:900px){.ppl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.chan a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.chan a:hover{border-color:var(--gold)}
+.chan svg{width:40px;height:40px;color:var(--gold)}
+.chan h3{margin:14px 0 6px;color:var(--ink)}.chan p{margin:0 0 12px;color:var(--mute);font-size:16px}
+.chan span{color:var(--goldt);font-weight:600;font-size:16px}
+@media(max-width:820px){.chan{grid-template-columns:1fr}}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.news.two,#pengumuman .news{grid-template-columns:repeat(2,minmax(0,1fr))}
+.news article{border-top:4px solid var(--gold);background:#f0f0f0;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12);text-align:center}
+.news .ph{height:170px;background:#e9dcc2;display:grid;place-items:center;color:var(--goldt);font-size:15px}
+.news .ph.g{background:#efe6d3}
+.news div.t{padding:18px}
+.news small{color:var(--gold);font-size:15px;font-weight:500}.news h3{margin:6px 0 8px;font:600 22px/1.15 Montserrat,system-ui,sans-serif;color:#000}.news p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:820px){.news,.news.two,#pengumuman .news{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px}
+.gal div{border-radius:14px;background:#fff;border:2px dashed #d8cdb8;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:10px}
+.gal div:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+.contact dl{margin:0;display:grid;gap:16px}
+.contact dt{font-weight:600;color:var(--goldt)}.contact dd{margin:2px 0 0;color:var(--mute)}
+.map{border-radius:16px;min-height:280px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.soc a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);text-decoration:none;font-weight:500;font-size:16px;color:var(--ink);background:#fff}
+.soc a:hover{background:var(--gold);color:#140f00}
+footer{background:var(--alt);color:var(--mute);padding:52px max(5vw,16px) 28px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
+footer img{height:100px;width:auto}
+footer h3{color:var(--goldt);font-size:17px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:16px}
+footer a{text-decoration:none;color:var(--ink)}footer a:hover{color:var(--goldt);text-decoration:underline}
+.copy{max-width:1240px;margin:32px auto 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}
+
+.hero{background:#111 url(img/hero.jpg) center/cover no-repeat}
+.hero::after{background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.3))}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.steps b{display:block;font:600 22px Montserrat,system-ui,sans-serif;color:var(--gold)}
+.steps small{display:block;color:var(--goldt);font-size:14px;font-weight:600;margin-bottom:6px}
+.steps p{margin:6px 0 0;font-size:16px;color:var(--mute)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0}figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+figcaption{font-size:15px;color:var(--mute);margin-top:6px}
+blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3vw,34px)/1.35 Montserrat,system-ui,sans-serif;color:var(--ink)}
+.sign{text-align:center;color:var(--goldt);font-weight:600;margin-top:18px}
+.prose{max-width:760px;margin:28px auto 0;color:var(--mute)}
+.kelas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kelas div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.kelas h3{font:600 23px Montserrat,system-ui,sans-serif;color:#000;margin-bottom:10px}
+.kelas ul{margin:0;padding-left:18px;font-size:16px;color:var(--mute)}
+.kelas li{margin:3px 0}
+@media(max-width:1000px){.kelas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kelas{grid-template-columns:1fr}}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.rail figure{flex:0 0 240px;scroll-snap-align:start}
+.rail img{aspect-ratio:auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.rail figcaption b{display:block;color:var(--ink);font-size:16px;line-height:1.3}
+.railnav{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--goldt);font-size:22px;cursor:pointer}
+.railnav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.syura{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.syura div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:center}
+.syura small{display:block;color:var(--goldt);font-weight:600;font-size:14px}
+.syura b{font-weight:600;font-size:16px}
+@media(max-width:900px){.syura{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.gal2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.center{text-align:center;margin-top:24px}
+.free{background:#fff;border:1px solid var(--gold);border-radius:14px;padding:16px 20px;margin:26px auto 0;max-width:860px;text-align:center}
+.free b{color:var(--goldt)}
+.sub{font:600 28px Montserrat,system-ui,sans-serif;color:var(--ink);text-align:center;margin:44px 0 16px}
+.jday{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.jday h4{margin:0;background:#000;color:#fff;font:600 17px Montserrat,sans-serif;padding:12px 18px}
+.jrow{display:grid;grid-template-columns:170px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:16px}
+.jrow:first-of-type{border-top:0}
+.jrow .t{color:var(--goldt);font-weight:600}
+.jrow b{display:block}.jrow small{color:var(--mute);font-size:14px}
+@media(max-width:760px){.jrow{grid-template-columns:1fr;gap:2px}}
+.matan{display:grid;grid-template-columns:repeat(2,minmax(0,260px));justify-content:center;gap:18px;margin-top:26px}
+.news article img{display:block;width:100%;height:auto}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prog div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.prog small{display:block;color:var(--goldt);font-weight:600;font-size:14px}
+.prog b{display:block;font:600 21px/1.25 Montserrat,system-ui,sans-serif;margin:6px 0}
+.prog p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:900px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.prog{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);background:#fff;color:var(--ink);font:600 16px Montserrat,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#000;color:#fff;border-color:#000}
+.tabs button:focus-visible,.filt select:focus-visible,.ppl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.filt{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.filt label{font-weight:600}
+.filt select{font:16px Montserrat,sans-serif;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.waktu{display:block;width:max-content;margin:26px auto 14px;background:var(--gold);color:#fff;font:600 18px Montserrat,sans-serif;padding:8px 26px;border-radius:999px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.kc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.kc h3{font-size:18px;color:var(--goldt);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:4px;background:#d61f26;color:#fff;font:700 12px Montserrat,sans-serif;padding:3px 9px;border-radius:999px;text-decoration:none}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.kc .u{font-weight:600;margin:6px 0 2px}
+.kc .k{font-style:italic;color:var(--mute)}
+.kc .f{font-size:15px;color:var(--mute)}
+.kc .m{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px}
+.kc .m a{color:#1d5fa0;font-weight:600}
+.empty{text-align:center;color:var(--mute)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.ppl button{all:unset;cursor:pointer;text-align:center;display:block;padding:8px;border-radius:12px}
+.ppl i{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 10px;border-radius:50%;background:#000;color:var(--gold2);font:700 24px Montserrat;font-style:normal;border:2px solid var(--gold)}
+.ppl b{display:block;font-family:Montserrat;font-size:16px}
+.ppl small{color:var(--mute);font-size:14px}
+
+</style>
+</head>
+<body>
+
+<div class="draft">Draf untuk perbincangan. Maklumat diambil dari blog dan saluran Telegram rasmi MADAH. Teks bertanda "contoh" belum disahkan.</div>
+
+<div class="top"><div class="wrap">
+  <span>Pejabat: +6011-1300 5463 · daralhadith.ps@gmail.com</span>
+  <span><a href="https://t.me/madahlive">Siaran langsung</a> · <a href="https://t.me/madahaudio">Audio kuliah</a> · <a href="https://t.me/madahperlis">Telegram</a></span>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#utama"><img src="logo.png" alt="Logo MADAH"><span><b>Madrasah Dar Al-Hadith</b><small>Kangar, Perlis</small></span></a>
+  <nav>
+    <a href="#tentang">Tentang</a><a href="#kelas">Kelas</a><a href="#kuliah">Jadual kuliah</a><a href="#penceramah">Asatizah</a><a href="#ceramah">Ceramah</a><a href="#pengumuman">Pengumuman</a><a href="#syura">Syura</a><a href="#galeri">Galeri</a><a href="#hubungi">Hubungi</a>
+  </nav>
+  <a class="btn gold hdrbtn" href="https://t.me/madahperlis">Sertai Telegram</a>
+</div></header>
+
+<section class="hero" id="utama">
+  <div class="wrap">
+    <div class="ar" lang="ar" dir="rtl" style="align-self:flex-start">مدرسة دار الحديث</div>
+    <h1>Madrasah Dar Al-Hadith</h1>
+    <p>Ilmu, amal dan dakwah, berteraskan al-Quran dan as-Sunnah, sesuai dengan kefahaman generasi awal ummah.</p>
+    <div class="cta"><a class="btn gold" href="#kelas">Kelas pengajian</a><a class="btn line" href="https://t.me/madahlive">Tonton secara langsung</a></div>
+    <div class="next" id="nextinfo"><small>Ceramah Bulanan</small><b>Hari Ahad, sebulan sekali</b>11.15 pagi hingga 12.00 tengah hari · terbuka kepada muslimin dan muslimat</div>
+  </div>
+</section>
+
+<section class="band alt"><div class="wrap">
+  <div class="quick">
+    <a href="#kelas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><h3>Kelas pengajian</h3><p>Tadika, Rendah, Menengah dan Tinggi.</p></a>
+    <a href="#ceramah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h3>Ceramah bulanan</h3><p>Sebulan sekali pada hari Ahad di madrasah.</p></a>
+    <a href="#dengar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg><h3>Audio kuliah</h3><p>Rakaman ceramah dan pengajian lepas.</p></a>
+    <a href="#dengar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg><h3>Siaran langsung</h3><p>Kelas online oleh para dai MADAH.</p></a>
+  </div>
+</div></section>
+
+<section class="band" id="tentang"><div class="wrap two">
+  <div>
+    <span class="pill">Tentang MADAH</span>
+    <h2 style="margin-top:14px">Bermula di sebuah surau, kini di premis sendiri</h2>
+    <p class="lead">Madrasah Dar Al-Hadith (MADAH) diasaskan pada 29 Zulkaedah 1444H bersamaan 18 Jun 2023 (Ahad) dengan nama Madrasah As-Sunnah As-Salafiyyah (MASAS) sebelum ditukar namanya.</p>
+    <p style="color:var(--mute)">Madrasah mula beroperasi di Surau Kg Perawah, Mata Ayer, Kangar sebagai lokasi sementara. Selepas dua tahun, MADAH berpindah ke lokasi tetap di Lot 508, KM5 (Batu 3 1/4), Jalan Kaki Bukit, Kangar. Alhamdulillah, MADAH didaftarkan secara rasmi di Jabatan Hal Ehwal Islam Perlis (JAIPs) pada 28 Ogos 2025.</p>
+  </div>
+  <div class="pics">
+    <figure><img src="img/surau.jpg" alt="Surau Kg Perawah, lokasi awal madrasah" ><figcaption>Surau Kg Perawah, lokasi awal</figcaption></figure>
+    <figure><img src="img/bangunan.jpg" alt="Bangunan MADAH di Jalan Kaki Bukit" ><figcaption>Bangunan MADAH sekarang</figcaption></figure>
+  </div>
+</div>
+<div class="wrap"><div class="steps">
+  <div><small>18 Jun 2023</small><b>Diasaskan sebagai MASAS</b><p>Beroperasi di Surau Kg Perawah, Mata Ayer.</p></div>
+  <div><small>10 Julai 2025</small><b>Berpindah ke lokasi tetap</b><p>Lot 508, Jalan Kaki Bukit, Kangar.</p></div>
+  <div><small>28 Ogos 2025</small><b>Didaftarkan dengan JAIPs</b><p>Penubuhan madrasah diiktiraf secara rasmi.</p></div>
+  <div><small>Ogos 2025 hingga Ogos 2026</small><b>Menjadi masjid sementara</b><p>Bangunan MADAH digunakan oleh Masjid Sirajuddin untuk solat fardu dan Jumaat semasa masjid itu diubah suai.</p></div>
+</div></div></section>
+
+<section class="band alt" id="dakwah"><div class="wrap">
+  <h2>Dakwah kami</h2>
+  <blockquote style="margin-top:32px">"Ilmu, amal dan dakwah, berteraskan al-Quran dan as-Sunnah, sesuai dengan kefahaman generasi awal ummah."</blockquote>
+  <p class="prose">Dakwah kami mengajak diri kami sendiri dan seluruh masyarakat di Malaysia kepada Islam yang dibawa oleh Nabi, diterima oleh para sahabat baginda, dan diwarisi oleh generasi soleh berikutnya hingga ke hari ini. Islam ini terbina di atas dua asas, al-Quran dan as-Sunnah, dan kefahaman generasi terkemudian mestilah berpandukan kefahaman generasi terawal.</p>
+  <p class="sign">Ustaz Abu Uwais, Mudir Madrasah Dar Al-Hadith</p>
+</div></section>
+
+<section class="band" id="kelas"><div class="wrap">
+  <h2>Kelas pengajian</h2>
+  <p class="lead">Kelas pengajian MADAH terbahagi kepada empat peringkat.</p>
+  <div class="kelas">
+    <div><h3>Kelas Tadika</h3><ul><li>Pengenalan dan penulisan huruf, objek dan simbol</li><li>Asas membaca (Bahasa Melayu)</li><li>Asas mengira objek</li><li>Iqra</li></ul></div>
+    <div><h3>Kelas Rendah</h3><ul><li>Asas Tauhid dan Aqidah</li><li>Amali wudhu dan solat</li><li>Zikir</li><li>Hafalan al-Quran</li><li>Adab dan Sirah</li><li>Asas Bahasa Arab</li><li>Bahasa Melayu</li><li>Matematik (hingga pecahan, perpuluhan dan peratusan)</li></ul></div>
+    <div><h3>Kelas Menengah</h3><ul><li>Talaqqi kitab per kitab, Tahap 1 dan 2</li></ul></div>
+    <div><h3>Kelas Tinggi</h3><ul><li>Talaqqi kitab per kitab, Tahap 3</li><li>Bacaan kitab-kitab al-Mutawwalat</li></ul></div>
+  </div>
+  <div class="free"><b>Pengajian percuma, tiada caj yuran.</b> Terbuka kepada pelajar seawal umur 7 tahun dan juga orang dewasa. Pengajian pagi bermula 8.30 pagi.</div>
+  <h3 class="sub">Jadual pengajian harian di madrasah</h3>
+  <div class="tabs" id="jtabs" role="tablist"><button role="tab" aria-selected="true" data-j="l">Kelas lelaki</button><button role="tab" aria-selected="false" data-j="p">Kelas perempuan</button></div>
+  <div id="jhar"></div>
+  <div class="news two" style="margin-top:26px">
+    <article><div class="t"><small>Kelas dewasa · Isnin hingga Khamis</small><h3>Ilmu Nahw: Matan Al-Ajurrumiyyah</h3><p>Mempelajari tatabahasa ayat Bahasa Arab bersama Ust Abu Hammad, 10.30 hingga 11.15 pagi.</p></div></article>
+    <article><div class="t"><small>Kelas dewasa · Isnin hingga Khamis</small><h3>Ilmu Sharf: Matan Al-Madkhal</h3><p>Mempelajari tatabahasa perkataan Bahasa Arab bersama Ust Abu Uwais, 11.15 pagi hingga 12.00 tengah hari.</p></div></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="kuliah"><div class="wrap">
+  <h2>Jadual kuliah asatizah MADAH</h2>
+  <p class="lead">Kuliah mingguan asatizah MADAH di masjid-masjid sekitar Perlis, edisi 1448H / 2026M. Pilih hari dan tekan nama masjid untuk arah ke lokasi.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="filt"><label for="ustf">Penceramah</label><select id="ustf"><option value="">Semua penceramah</option></select></div>
+  <div id="kul"></div>
+  <h3 style="margin:36px 0 4px;color:var(--goldt)">Waktu solat Kangar hari ini</h3>
+  <p class="todo" style="margin:0 0 6px">Waktu contoh. Website sebenar akan mengambil waktu terus dari e-Solat JAKIM (zon Perlis).</p>
+  <div class="pray" id="pray"></div>
+</div></section>
+
+<section class="band" id="penceramah"><div class="wrap">
+  <h2>Barisan asatizah</h2>
+  <p class="lead">Asatizah MADAH yang menyampaikan kuliah mingguan. Tekan nama untuk melihat jadual mereka.</p>
+  <div class="ppl" id="ppl"></div>
+</div></section>
+
+<section class="band" id="pengumuman"><div class="wrap">
+  <h2>Pengumuman terkini</h2>
+  <p class="lead">Makluman terbaru dari saluran Telegram MADAH.</p>
+  <div class="news">
+    <article><div class="t"><small>13 Disember 2026</small><h3>Cuti pengajian hujung tahun</h3><p>Pengajian di madrasah bercuti dari 18 Disember 2026 hingga 2 Januari 2027. Kelas bermula semula Ahad, 3 Januari 2027.</p></div></article>
+    <article><div class="t"><small>12 Disember 2026</small><h3>Ceramah Mingguan: Surah Ad-Dhuha</h3><p>Siri kesembilan oleh Ust. Hamzah, Ahad 13 Disember 2026, 11.15 pagi di Madrasah Dar Al-Hadith.</p></div></article>
+  </div>
+  <p class="center"><a class="btn gold" href="https://t.me/madahperlis">Semua makluman di Telegram</a></p>
+</div></section>
+
+<section class="band alt" id="ceramah"><div class="wrap">
+  <h2>Ceramah bulanan dan mingguan</h2>
+  <p class="lead">Setiap Ahad, 11.15 pagi hingga 12.00 tengah hari di Madrasah Dar Al-Hadith. Ceramah Bulanan berbentuk nasihat umum, manakala Ceramah Mingguan (bermula September 2026) membawa topik ilmiah dengan cara yang mudah difahami. Semua muslimin dan muslimat dijemput hadir.</p>
+  <div class="tabs" id="ctabs" role="tablist"><button role="tab" aria-selected="true" data-c="m">Ceramah Mingguan</button><button role="tab" aria-selected="false" data-c="b">Ceramah Bulanan</button></div>
+  <div class="rail" id="rail"></div>
+  <div class="railnav"><button id="prev" aria-label="Sebelum">‹</button><button id="nextb" aria-label="Seterusnya">›</button></div>
+</div></section>
+
+<section class="band" id="dengar"><div class="wrap">
+  <h2>Laman rasmi MADAH</h2>
+  <p class="lead">Sertai dan sebarkan pautan-pautan ini kepada masyarakat.</p>
+  <div class="chan">
+    <a href="https://t.me/madahperlis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3L2 11l7 2 2 7 4-5 5 4z"/><path d="M9 13l13-10"/></svg><h3>Telegram</h3><p>Laman utama bagi info umum.</p><span>t.me/madahperlis</span></a>
+    <a href="https://t.me/madahlive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg><h3>Telegram Live</h3><p>Siaran langsung kelas pengajian online oleh para dai MADAH.</p><span>t.me/madahlive</span></a>
+    <a href="https://t.me/madahaudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><h3>Telegram Audio</h3><p>Rakaman ceramah, pengajian dan lain-lain.</p><span>t.me/madahaudio</span></a>
+  </div>
+</div></section>
+
+<section class="band alt" id="syura"><div class="wrap">
+  <h2>Syura MADAH</h2>
+  <p class="lead">Jawatankuasa yang menentukan dasar-dasar madrasah, dianggotai secara tetap oleh lapan ahli mesyuarat penubuhan.</p>
+  <div class="syura" id="syuralist"></div>
+</div></section>
+
+<section class="band" id="program"><div class="wrap">
+  <h2>Program khas dan tetamu</h2>
+  <p class="lead">Antara program ilmu yang pernah dianjurkan oleh MADAH.</p>
+  <div class="prog">
+    <div><small>7 hingga 9 November 2026</small><b>Syaikh Zayid Al-Wushabi dan Syaikh Abu Abdirrahman Az-Zu'kury</b><p>Siri muhadarah dengan terjemahan Bahasa Melayu, termasuk "Keteguhan dalam Zaman Fitnah".</p></div>
+    <div><small>2 hingga 4 Ogos 2026</small><b>Syeikh Ahmad bin Uthman Al-Adeni</b><p>Lima muhadarah, antaranya Kepentingan Tauhid dan Nasihat untuk Wanita.</p></div>
+    <div><small>Setiap Ramadan</small><b>Qiyam Ramadan</b><p>Solat malam berjemaah sepanjang Ramadan bersama MADAH dan Masjid Sirajuddin.</p></div>
+    <div><small>Setiap bulan</small><b>Daurah bulanan Ustaz Zulhizam</b><p>Bacaan 200 Soal Jawab Aqidah, Hadis 40, Tafsir dan Zikir-Zikir Sahih.</p></div>
+    <div><small>Malam, melalui Google Meet</small><b>Kelas malam Ust Abu Hammad</b><p>Siri "Kenali Tuhanmu" selepas Isyak, disiarkan secara langsung.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="galeri"><div class="wrap">
+  <h2>Galeri madrasah</h2>
+  <p class="lead">Premis MADAH di Jalan Kaki Bukit, Kangar.</p>
+  <div class="gal2">
+    <figure><img src="img/hero.jpg" alt="Hadapan bangunan MADAH" ><figcaption>Bangunan MADAH</figcaption></figure>
+    <figure><img src="img/halaman1.jpg" alt="Halaman dan parkir" ><figcaption>Halaman dan parkir</figcaption></figure>
+    <figure><img src="img/halaman2.jpg" alt="Sisi bangunan" ><figcaption>Sisi bangunan</figcaption></figure>
+    <figure><img src="img/lelaki.jpg" alt="Ruang lelaki" ><figcaption>Ruang lelaki</figcaption></figure>
+    <figure><img src="img/wanita.jpg" alt="Ruang perempuan" ><figcaption>Ruang perempuan</figcaption></figure>
+    <figure><img src="img/kanak.jpg" alt="Ruang kanak-kanak" ><figcaption>Ruang kanak-kanak</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="hubungi"><div class="wrap contact">
+  <div>
+    <h2>Hubungi kami</h2>
+    <p class="lead">Untuk pertanyaan kelas, kuliah atau sumbangan.</p>
+    <dl>
+      <dt>Alamat</dt><dd>Lot 508, KM5 (Batu 3 1/4), Jalan Kaki Bukit, 01000 Kangar, Perlis</dd>
+      <dt>Telefon / WhatsApp (pejabat)</dt><dd><a href="https://wa.me/601113005463">+6011-1300 5463</a></dd>
+      <dt>Kumpulan WhatsApp muslimat</dt><dd><a href="https://chat.whatsapp.com/EnEs7QFWHEb5kqDtQ8gEu1">Sertai kumpulan muslimat</a></dd>
+      <dt>Emel</dt><dd>daralhadith.ps@gmail.com</dd>
+      <dt>Ikuti kami</dt>
+      <dd class="soc">
+        <a href="https://t.me/madahperlis">Telegram</a><a href="https://x.com/madahps">X</a><a href="https://threads.net/@madahperlis">Threads</a>
+      </dd>
+    </dl>
+  </div>
+  <div>
+    <figure><img src="img/bangunan.jpg" alt="Pintu masuk MADAH" ></figure>
+    <p class="center" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn gold" href="https://maps.app.goo.gl/FgdSdJPwkVT9zJiM7">Buka di Google Maps</a><a class="btn line" style="color:var(--ink)" href="https://forms.gle/LHHX4QJNTdgYcMub7">Beri cadangan</a></p>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div><img src="logo.png" alt="Logo MADAH"><p style="margin:14px 0 0;max-width:34ch;font-size:16px">Madrasah Dar Al-Hadith. Lot 508, Jalan Kaki Bukit, 01000 Kangar, Perlis. Berdaftar dengan JAIPs.</p></div>
+    <div><h3>Halaman</h3><ul><li><a href="#tentang">Tentang</a></li><li><a href="#kelas">Kelas pengajian</a></li><li><a href="#kuliah">Jadual kuliah</a></li><li><a href="#ceramah">Ceramah bulanan</a></li><li><a href="#pengumuman">Pengumuman</a></li><li><a href="#program">Program khas</a></li><li><a href="#syura">Syura MADAH</a></li><li><a href="#hubungi">Hubungi</a></li></ul></div>
+    <div><h3>Telegram</h3><ul><li><a href="https://t.me/madahperlis">MADAH Perlis</a></li><li><a href="https://t.me/madahlive">MADAH Live</a></li><li><a href="https://t.me/madahaudio">MADAH Audio</a></li></ul></div>
+    <div><h3>Media sosial</h3><ul><li><a href="https://x.com/madahps">X</a></li><li><a href="https://threads.net/@madahperlis">Threads</a></li></ul></div>
+  </div>
+  <div class="copy">© 2026 Madrasah Dar Al-Hadith (MADAH). Hak cipta terpelihara.</div>
+</footer>
+
+<script>
+{
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=[
+['Ahad','Subuh','Tafsir Al-Quran','Ust. Abu Uwais Auzaie','Tafsir Juzuk 27','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',1],
+['Ahad','Maghrib','Penyucian Jiwa','Ust. Abu Ahmad Shahir','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Al-Mubarak','Tasoh, Padang Besar','Rk9YPACX6iTAGYfh8',1],
+['Ahad','Maghrib','Zikir','Ust. Abu Uwais Auzaie','Ḥiṣn al-Muslim','Minggu 1 & 3','Masjid Al-Mustaqim','Felda Rimba Mas, Padang Besar','y4XHhZihQycRw9aXA',0],
+['Ahad','Maghrib','Fiqh','Ust. Abu Uwais Auzaie','Al-Fiqh al-Manhaji (Solat)','Minggu 2 & 4','Masjid Al-Mustaqim','Felda Rimba Mas, Padang Besar','y4XHhZihQycRw9aXA',0],
+['Ahad','Maghrib','Penyucian Jiwa','Ust. Abu Anas Khairullamin','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Al-Huda','Felda Mata Ayer, Padang Besar','7EKpHNMfihMiA3v1A',0],
+['Ahad','Maghrib','Fiqh','Ust. Abu Soleh Zahirrudin','Al-Wajīz fī Fiqh as-Sunnah wa al-Kitāb al-ʿAzīz','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Isnin','Subuh','Tajwid','Ust. Abu Soleh Zahirrudin','At-Tajwīd al-Muṣawwar','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Isnin','Maghrib','Fiqh','Ust. Abu Ahmad Shahir','ʿUmdat al-Aḥkām','Setiap minggu','Masjid Al-Ridza','Panggas, Bukit Keteri','cxqYXMFXuw4X6LEa6',0],
+['Isnin','Maghrib','Hadis','Ust. Abu Uwais Auzaie','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Nur As-Saadah','Banggol Sena, Pauh','SXSKi93Gz3FLAhDZ9',0],
+['Isnin','Maghrib','Fiqh','Ust. Abu Soleh Zahirrudin','Bulūgh al-Marām','Setiap minggu','Masjid Al-Kauthar','Paya, Kangar','ZSWmZWMHaf2cRBUq7',0],
+['Isnin','Maghrib','Fiqh','Ust. Abu Zaid Nazhif','ʿUmdat al-Aḥkām','Setiap minggu','Masjid Solahuddin Al-Ayyubi','Padang Besar','U7UCdhL4oWdt1qqCA',0],
+['Isnin','Maghrib','Tafsir Al-Quran','Ust. Abu Anas Khairullamin','Tafsir Surah Al-Baqarah','Setiap minggu','Masjid Al-A‘la','Behor Temak, Kangar','MAXGoBPZHLUuiWtw8',0],
+['Selasa','Subuh','Zikir','Ust. Abu Anas Khairullamin','Ḥiṣn al-Muslim','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Selasa','Maghrib','Tafsir Al-Quran','Ust. Abu Auzaie Zulhizam','Tafsir Surah Ali Imran','Minggu 2 & 4','Masjid Al-Husna','Batu Bertangkup, Chuping','w7CJoCcgzhb23BdZ8',0],
+['Selasa','Maghrib','Tafsir Al-Quran','Ust. Abu Ahmad Shahir','Tafsir Surah Al-Fatihah','Minggu 1 & 3','Surau Ikram Muslimin','Taman Emas, Bukit Keteri','DXqXnz51FSZ9wKhX8',0],
+['Selasa','Maghrib','Zikir','Ust. Abu Uwais Auzaie','Ḥiṣn al-Muslim','Setiap minggu','Masjid Jabal Al-A‘la','Kampung Melayu, Batu 15, Padang Besar','fE59Sns7xQFdf2fS6',1],
+['Selasa','Maghrib','Sifat Nabi','Ust. Abu Soleh Zahirrudin','Mukhtaṣar ash-Shamāʾil al-Muḥammadiyyah','Minggu 1 & 3','Masjid Al-Rasyid','Kubang Perun, Mata Ayer','9ksQN5LPUo4XqBzM9',0],
+['Selasa','Maghrib','Fiqh','Ust. Abu Soleh Zahirrudin','Al-Wajīz fī Fiqh as-Sunnah wa al-Kitāb al-ʿAzīz','Minggu 2 & 4','Surau Kampung Tebing Tinggi','Tebing Tinggi, Kangar','Zk8cuuHQnYiwHgp49',0],
+['Selasa','Maghrib','Penyucian Jiwa','Ust. Abu Anas Khairullamin','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Selasa','Maghrib','Tauhid','Ust. Abu Zaid Nazhif','Sharḥ Uṣūl al-Thalāthah','Setiap minggu','Masjid At-Tarbiyah','PUSPEN, Bukit Chabang, Padang Besar','LTNVPxPbmhEhsDHr9',0],
+['Rabu','Maghrib','Fiqh','Ust. Abu Ahmad Shahir','ʿUmdat al-Aḥkām','Setiap minggu','Masjid Al-Hakam','Kok Kelang, Chuping','jYc1yk5ydDT9qwFg6',0],
+['Rabu','Maghrib','Zikir','Ust. Abu Uwais Auzaie','Ḥiṣn al-Muslim','Minggu 1 & 3','Surau PR1MA','Padang Siding, Pauh','Ng2L7pWvjPaLEqwNA',0],
+['Rabu','Maghrib','Fiqh','Ust. Abu Uwais Auzaie','Bulūgh al-Marām','Minggu 2 & 4','Masjid Mahmudiah','Bukit Keteri, Chuping','mMEcfbDaJsiCUitF9',0],
+['Rabu','Maghrib','Fiqh','Ust. Abu Soleh Zahirrudin','Al-Wajīz fī Fiqh as-Sunnah wa al-Kitāb al-ʿAzīz','Setiap minggu','Masjid As-Solihin','Kampung Balik Bukit, Mata Ayer','rXYfAdFNt2LFAzKX7',0],
+['Rabu','Maghrib','Fiqh','Ust. Abu Zaid Nazhif','Al-Minaḥ al-ʿAliyyah','Setiap minggu','Masjid Al-Islah','Ngulang, Mata Ayer','5YxHziXmey2o1KSi9',1],
+['Rabu','Maghrib','Penyucian Jiwa','Ust. Abu Anas Khairullamin','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Rabu','Isyak','Tauhid','Ust. Abu Hammad Fawwaz','Kenali Tuhanmu, Sebagaimana Diwahyukan','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',1],
+['Khamis','Subuh','Zikir','Ust. Abu Anas Khairullamin','Ḥiṣn al-Muslim','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Khamis','Maghrib','Penyucian Jiwa','Ust. Abu Ahmad Shahir','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Ali Bin Abi Talib','Tok Kayaman, Kangar','atJSQTcBnHoQfq999',0],
+['Khamis','Maghrib','Hadis','Ust. Abu Uwais Auzaie','Al-Arbaʿūn an-Nawawiyyah','Setiap minggu','Masjid Al-Sobirin','Kampung Gial, Mata Ayer','PaXeYsamBQTPACzm6',0],
+['Khamis','Maghrib','Sirah','Ust. Abu Soleh Zahirrudin','Al-Raḥīq al-Makhtūm','Setiap minggu','Masjid Al-Hakam','Kok Kelang, Chuping','jYc1yk5ydDT9qwFg6',1],
+['Khamis','Maghrib','Fiqh','Ust. Abu Zaid Nazhif','Al-Minaḥ al-ʿAliyyah','Setiap minggu','Masjid Al-Huda','Felda Mata Ayer, Padang Besar','7EKpHNMfihMiA3v1A',0],
+['Khamis','Maghrib','Tafsir Al-Quran','Ust. Abu Anas Khairullamin','Tafsir Surah Al-Baqarah','Setiap minggu','Masjid Osmaniah','Kok Mak, Padang Besar','1ntuwMrPFcncLksN7',0],
+['Jumaat','Maghrib','Zikir','Ust. Abu Auzaie Zulhizam','Al-Ikhtiyār li-Ahamm Ṣiḥāḥ al-Adhkār','Minggu 1 & 3','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Jumaat','Maghrib','Tafsir Al-Quran','Ust. Abu Ahmad Shahir','Tafsir Surah Al-Baqarah','Setiap minggu','Masjid Ali Bin Abi Talib','Tok Kayaman, Kangar','atJSQTcBnHoQfq999',0],
+['Jumaat','Maghrib','Hadis','Ust. Abu Uwais Auzaie','Al-Adab al-Mufrad','Minggu 1','Masjid Al-Hakam','Kok Kelang, Chuping','jYc1yk5ydDT9qwFg6',0],
+['Jumaat','Maghrib','Penyucian Jiwa','Ust. Abu Anas Khairullamin','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Nurul Hikmah','Wang Besar, Kangar','xWXMVQCfE61f5mZW6',0],
+['Sabtu','Subuh','Al-Quran','Ust. Abu Anas Khairullamin','Tahsin Al-Quran','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',0],
+['Sabtu','Maghrib','Zikir','Ust. Abu Auzaie Zulhizam','Al-Ikhtiyār li-Ahamm Ṣiḥāḥ al-Adhkār','Minggu 2 & 4','Masjid Al-Hakam','Kok Kelang, Chuping','jYc1yk5ydDT9qwFg6',0],
+['Sabtu','Maghrib','Tafsir Al-Quran','Ust. Abu Ahmad Shahir','Tafsir Juzuk 28','Setiap minggu','Masjid Al-Mustaghfirin','Bukit Chabang, Padang Besar','X9J19xukNRDtj6Ws5',0],
+['Sabtu','Maghrib','Aqidah','Ust. Abu Uwais Auzaie','Nama-Nama Allah','Setiap minggu','Masjid Al-Syakirin','Oran, Mata Ayer','ALs3LEFoo433Rzdy7',1],
+['Sabtu','Maghrib','Tafsir Al-Quran','Ust. Abu Zaid Nazhif','Tafsir Juzuk 30','Setiap minggu','Masjid Al-Huda','Felda Mata Ayer, Padang Besar','7EKpHNMfihMiA3v1A',0],
+['Sabtu','Maghrib','Penyucian Jiwa','Ust. Abu Anas Khairullamin','Al-Wābil al-Ṣayyib','Minggu 1 & 3','Masjid Tuanku Syed Putra','Jalan Kaki Bukit, Kangar','ZEMLDP646zRCg1LH6',0],
+['Sabtu','Maghrib','Penyucian Jiwa','Ust. Abu Anas Khairullamin','Talbīs Iblīs','Minggu 2 & 4','Masjid Ameer Fawwaz','Simpang Empat, Kangar','W2ebzUX7hzapzsSu9',0],
+['Sabtu','Isyak','Tauhid','Ust. Abu Hammad Fawwaz','Kenali Tuhanmu, Sebagaimana Diwahyukan','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',1]
+];
+  const days=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+  let day=days[new Date().getDay()],who='';
+  try{who=localStorage.getItem('madah-ust')||''}catch(e){}
+  const tabs=document.getElementById('tabs'),sel=document.getElementById('ustf'),kul=document.getElementById('kul');
+  const names=[...new Set(K.map(k=>k[3]))];
+  sel.innerHTML+=names.map(n=>`<option>${esc(n)}</option>`).join('');
+  if(names.includes(who))sel.value=who;else who='';
+  const draw=()=>{
+    tabs.innerHTML=days.map(d=>`<button role="tab" aria-selected="${d===day}" data-d="${d}">${d}${d===days[new Date().getDay()]?' (hari ini)':''}</button>`).join('');
+    const rows=K.filter(k=>k[0]===day&&(!who||k[3]===who));
+    if(!rows.length){kul.innerHTML='<p class="empty">Tiada kuliah pada hari ini untuk penceramah yang dipilih.</p>';return}
+    kul.innerHTML=['Subuh','Maghrib','Isyak'].map(w=>{const r=rows.filter(k=>k[1]===w);if(!r.length)return'';
+      return `<span class="waktu">${day} · Waktu ${w}</span><div class="kgrid">`+r.map(k=>`<div class="kc"><h3>${esc(k[2])}${k[9]?' <a class="live" href="https://t.me/madahlive">LIVE</a>':''}</h3><div class="u">${esc(k[3])}</div><div class="k">${esc(k[4])}</div><div class="f">${esc(k[5])}</div><span class="m"><a href="https://maps.app.goo.gl/${k[8]}">${esc(k[6])}</a>, ${esc(k[7])}</span></div>`).join('')+'</div>'}).join('');
+  };
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=b.dataset.d;draw()}});
+  sel.addEventListener('change',()=>{who=sel.value;try{localStorage.setItem('madah-ust',who)}catch(e){}draw()});
+  draw();
+  const ppl=document.getElementById('ppl');
+  ppl.innerHTML=names.map(n=>{const c=K.filter(k=>k[3]===n).length,p=n.replace(/^Ust\.\s+/,'').split(' ');const ini=(p[1]?p[1][0]:'')+(p[2]?p[2][0]:'');return `<button data-n="${esc(n)}"><i>${esc(ini.toUpperCase())}</i><b>${esc(n)}</b><small>${c} kuliah seminggu</small></button>`}).join('');
+  ppl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.n;sel.value=who;const d=days.find(d=>K.some(k=>k[0]===d&&k[3]===who&&d===day))||days.find(d=>K.some(k=>k[0]===d&&k[3]===who));day=d;draw();document.getElementById('kuliah').scrollIntoView()});
+  const tday=K.filter(k=>k[0]===days[new Date().getDay()]);
+  const nx=document.getElementById('nextinfo');
+  if(nx)nx.innerHTML=`<small>Kuliah hari ini</small><b>${tday.length} kuliah di ${new Set(tday.map(k=>k[6])).size} masjid</b><a href="#kuliah" style="color:var(--gold2)">Lihat jadual hari ini</a>`;
+  const pr=[['Subuh','06:06'],['Syuruk','07:24'],['Zohor','13:17'],['Asar','16:39'],['Maghrib','19:09'],['Isyak','20:24']];
+  const now=new Date(),m=now.getHours()*60+now.getMinutes();
+  const on=pr.findIndex(([,x])=>{const[h,mm]=x.split(':');return h*60+ +mm>m});
+  document.getElementById('pray').innerHTML=pr.map(([n,x],i)=>`<div class="${i===on?'on':''}"><span>${n}</span><b>${x}</b></div>`).join('');
+  const BUL=[
+    [1,'Kelebihan Tauhid','Ustaz Mohd Khairul Amin bin Mohd Nawi','11 Ogos 2024'],
+    [2,'Beberapa Sebab Dilapangkan Dada','Ust. Wan Shahir','8 September 2024'],
+    [3,'Sibuk dengan Kekurangan Diri','Ust. Abu Uwais','6 Oktober 2024'],
+    [4,'Sebab-Sebab Terkabul Doa','Ust. Nazhif','3 November 2024'],
+    [5,'Tolong-Menolong di dalam Urusan Dakwah','Ust. Zahirrudin','1 Disember 2024'],
+    [6,'Islam: Agama yang Memerintahkan kepada Maslahat dan Mencegah dari Mafsadah','Ust. Muammar','5 Januari 2025'],
+    [7,'Sebahagian Tanda Kebahagiaan Hamba','Ust. Khairul Amin','9 Februari 2025'],
+    [8,'Sesungguhnya yang Halal itu Jelas dan yang Haram itu Jelas','Ust. Wan Shahir','4 Mei 2025'],
+    [9,'Berlumba dan Bersegera dalam Melakukan Ketaatan','Ust. Abu Uwais','1 Jun 2025'],
+    [10,'Kepentingan Masa','Ust. Abu Hammad Fawwaz','29 Jun 2025'],
+    [11,'Berbuat Baik kepada Kedua Ibu Bapa','Ust. Muhammad Zahirrudin','26 Oktober 2025'],
+    [12,'Meraih Kebahagiaan di dalam Solat','Ust. Khairullamin','23 November 2025'],
+    [13,'Amalan-Amalan Sunnah di dalam Solat','Ust. Nazif','14 Disember 2025'],
+    [14,'Persiapan Menghadapi Kematian','Ust. Abu Ahmad','18 Januari 2026'],
+    [15,'Hakikat Persaudaraan dalam Islam','Ust. Abu Uwais','15 Februari 2026'],
+    [16,'Perangkap Esok: Bahaya Menangguhkan Kebaikan','Ust. Abu Hammad','5 April 2026'],
+    [17,'Sebab-Sebab Memperoleh Keberkatan',"Akh Abu Mas'ud (Shakir)",'3 Mei 2026'],
+    [18,'Cinta Akhirat','Ust. Abu Anas (Khairullamin)','21 Jun 2026'],
+    [19,'Beramal dengan Ilmu','Ust. Abu Ahmad','19 Julai 2026'],
+    [20,'Sebab-Sebab Diperolehi Rezeki yang Halal','Ust. Abu Zayd Nazhif','23 Ogos 2026'],
+    [21,'Mengenali Allah','Ust. Hamzah','20 September 2026'],
+    [22,'Houthi, Antara Pemikiran dan Jenayah','Ust. Abu Uwais Auzaie','18 Oktober 2026'],
+    [23,'Tidak Boleh Memudaratkan','Ust. Abu Uwais Auzaie','29 November 2026']
+  ].reverse().map(([n,t,s,d])=>[`img/siri${n}.jpg`,`Bulanan siri ${n}`,t,s,d]);
+  const MING=[
+    [1,'10 Salah Faham Tentang Qadar','Ust. Abu Hammad Fawwaz','27 September 2026'],
+    [2,'Antara Istighatsah dan Tawassul','Ust. Abu Anas Khairullamin','4 Oktober 2026'],
+    [3,'Kejayaan yang Hakiki',"Ust. Abu Mas'ud Shakir",'11 Oktober 2026'],
+    [4,'Perjalanan di Akhirat Kelak','Ust. Hamzah','25 Oktober 2026'],
+    [5,'Mencintai Sahabat: Akidah dan Pendirian','Ust. Fawwaz (Abu Hammad)','1 November 2026'],
+    [6,'Sebab-Sebab Mendapat Hidayah','Ust. Abu Ahmad','15 November 2026'],
+    [7,'Bersegera Beramal Soleh','Ust. Zahirrudin','22 November 2026'],
+    [8,'Berikan Solat Haknya','Ust. Abu Hammad (Fawwaz)','6 Disember 2026'],
+    [9,'Surah Ad-Dhuha','Ust. Hamzah','13 Disember 2026']
+  ].reverse().map(([n,t,s,d])=>[`img/mingguan${n}.jpg`,`Mingguan siri ${n}`,t,s,d]);
+  const rail=document.getElementById('rail');
+  const ctabs=document.getElementById('ctabs');
+  const drawC=c=>{ctabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c));rail.innerHTML=(c==='m'?MING:BUL).map(([im,lb,ti,sp,dt])=>`<figure><img src="${im}" alt="Poster ${esc(lb)}: ${esc(ti)}"><figcaption>${esc(lb)} · ${esc(dt)}<b>${esc(ti)}</b>${esc(sp)}</figcaption></figure>`).join('');rail.scrollLeft=0};
+  ctabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawC(b.dataset.c)});
+  drawC('m');
+  const step=d=>rail.scrollBy({left:d*256,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('nextb').addEventListener('click',()=>step(1));
+  rail.tabIndex=0;rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+  const LEL=[['Ahad',[['8.30 – 10.15 pagi','Tahfiz Al-Quran','Al-Quran','Ust Abu Ahmad','Rendah dan Menengah'],['10.30 – 11.15 pagi','Sifat Wudhu dan Solat','Sifat Solat Nabi','Ust Nazif','Rendah dan Menengah'],['11.15 pagi – 12.00 tengah hari','Ceramah Bulanan / Mingguan','Ikut tajuk penceramah','Pelbagai penceramah','Semua peringkat umur']]],
+   ['Isnin hingga Khamis',[['8.30 – 10.15 pagi','Tahfiz Al-Quran','Al-Quran','Ust Abu Ahmad','Rendah dan Menengah'],['10.30 – 11.15 pagi','Matematik','Matematik 1–7','Ust Abu Uwais','Rendah dan Menengah'],['10.30 – 11.15 pagi','Nahw','Al-Ajurrumiyyah','Ust Abu Hammad','Dewasa'],['11.15 pagi – 12.00 tengah hari','Hafalan Hadis','Hadis 40 (An-Nawawi)','Ust Khairullamin','Rendah dan Menengah'],['11.15 pagi – 12.00 tengah hari','Sharf','Al-Madkhal','Ust Abu Uwais','Dewasa']]]];
+  const PER=[['Ahad hingga Khamis · Kelas Rendah dan Menengah',[['8.30 – 9.00','Talqin dan Tajwid','Al-Quran',"Ustazah Asma'",''],['9.00 – 10.30','Tahfiz Al-Quran','Al-Quran',"Ustazah Asma'",''],['10.30 – 11.00','Bahasa Arab','Bahasa Arab Asas 1–2',"Ustazah Asma'",''],['11.00 – 11.30','Tatacara Solat','Pelbagai rujukan',"Ustazah Asma'",''],['11.30 – 12.00','Hafazan Hadith','Hadis 40 / Umdatul Ahkam',"Ustazah Asma'",'Selasa, Rabu dan Khamis sahaja']]],
+   ['Ahad hingga Khamis · Kelas Rendah',[['8.30 – 9.00','Zikir dan Doa','Zikir dan doa harian pilihan','Ustazah Athirah',''],['10.30 – 11.00','Membaca BM dan BI','Pelbagai buku','Ustazah Athirah',''],['11.00 – 12.00','Matematik','Matematik 1–7','Ustazah Athirah','']]],
+   ['Isnin sahaja · Kelas Dewasa',[['10.45 – 11.00','Hafazan dan Talqin','Al-Quran','Ustazah Ummu Hammad',''],['11.15 – 11.45','Aqidah',"Lum'atul I'tiqad",'Ustazah Ummu Hammad',''],['11.45 – 12.15','Fiqh','Umdatul Ahkam','Ustazah Ummu Hammad','']]],
+   ['Sabtu · 10.30 pagi – 12.30 tengah hari',[['Bahasa Arab','Buku Asasi','Bahasa Arab untuk pemula','Ustazah Ummu Hammad',''],['Tauhid','Syarahan "Tafsir Kalimah Tauhid"','Karya Syaikh Al-Fauzan','Ustazah Ummu Hammad',''],['Aqidah dan Amalan Hati','Ringkasan Minhajul Qasidin','','Ustazah Ummu Hammad','']]]];
+  const jtabs=document.getElementById('jtabs'),jhar=document.getElementById('jhar');
+  const drawJ=j=>{jtabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.j===j));
+    jhar.innerHTML=(j==='l'?LEL:PER).map(([h,rows])=>`<div class="jday"><h4>${esc(h)}</h4>`+rows.map(r=>`<div class="jrow"><span class="t">${esc(r[0])}</span><span><b>${esc(r[1])}</b><small>${esc(r[2])}</small></span><span>${esc(r[3])}</span><span><small>${esc(r[4])}</small></span></div>`).join('')+'</div>').join('')+`<p class="todo center">Sumber: jadual pengajian harian ${j==='l'?'(Oktober 2026)':'kelas perempuan (Disember 2026)'} di saluran Telegram MADAH.</p>`};
+  jtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawJ(b.dataset.j)});
+  drawJ('l');
+  const sy=[['Pengerusi','Ustaz Mohd Khairullamin bin Mohd Nawi'],['Timbalan Pengerusi','Ustaz Muhammad Zahiruddin bin Zakaria'],['Mudir','Ustaz Mohd Auzaie bin Zulhizam'],['Setiausaha','Ustaz Muammar bin Hasan'],['Bendahari','Saudara Faiz'],['AJK','Ustaz Wan Shahir Husairil bin Wan Perwira'],['AJK','Ustaz Zulhizam bin Mohd Hashim'],['AJK','Saudara Abdul Rahman bin Mat Piah']];
+  document.getElementById('syuralist').innerHTML=sy.map(([r,n])=>`<div><small>${r}</small><b>${esc(n)}</b></div>`).join('');
+}
+</script>
+</body>
+</html>
