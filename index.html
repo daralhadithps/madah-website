@@ -239,6 +239,27 @@ html[dir=rtl] nav{margin-left:0;margin-right:auto}
 html[dir=rtl] .hero::after{background:linear-gradient(270deg,rgba(18,40,52,.66) 0%,rgba(18,40,52,.45) 55%,rgba(18,40,52,.12))}
 @media(max-width:700px){html[dir=rtl] .hero::after{background:rgba(18,40,52,.55)}}
 a[href^="https://wa.me"],a[href^="tel:"]{unicode-bidi:isolate;direction:ltr;display:inline-block}
+/* Siaran langsung (pemain audio) */
+.lv{display:flex;align-items:center;gap:clamp(16px,3vw,32px);flex-wrap:wrap;max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.lv .lvplay{flex:none;width:76px;height:76px;border-radius:50%;border:0;background:var(--gold);color:#140f00;display:grid;place-items:center;cursor:pointer}
+.lv .lvplay svg{width:34px;height:34px}
+.lv .lvplay:disabled{background:#e9e5dd;color:#9a958c;cursor:default}
+.lv .lvplay:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.lv .lvt{flex:1 1 260px}
+.lv .lvt b{display:block;font:600 21px/1.3 Montserrat,system-ui,sans-serif;color:var(--ink)}
+.lv .lvt p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.lvst{display:inline-flex;align-items:center;gap:6px;font:700 13px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:#ecebe8;color:#5c6068;margin-bottom:8px}
+.lvst::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lv[data-s=on] .lvst{background:#d61f26;color:#fff}
+.lv[data-s=on] .lvst::before{background:#fff;animation:lvdot 1.4s ease-in-out infinite}
+@keyframes lvdot{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.lv[data-s=on] .lvst::before{animation:none}}
+.lvnext{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.lvnext small{display:block;color:var(--goldt);font-weight:600;font-size:14px}
+.lvbar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.lvbar[hidden]{display:none}
+.lvbar input{flex:1;max-width:200px;accent-color:var(--gold)}
+.lvbar svg{width:20px;height:20px;color:var(--goldt)}
 </style>
 </head>
 <body>
@@ -247,7 +268,7 @@ a[href^="https://wa.me"],a[href^="tel:"]{unicode-bidi:isolate;direction:ltr;disp
 <div class="top"><div class="wrap">
   <span class="lang" data-noi18n role="group" aria-label="Bahasa / Language / اللغة"><button type="button" data-l="ms" lang="ms">BM</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ar" lang="ar">عربي</button></span>
   <span>Pejabat: <bdi dir="ltr">+6011-1300 5463</bdi> · <bdi dir="ltr">daralhadith.ps@gmail.com</bdi></span>
-  <span><a href="https://t.me/madahlive">Siaran langsung</a> · <a href="https://t.me/madahaudio">Audio kuliah</a> · <a href="https://t.me/madahperlis">Telegram</a></span>
+  <span><a href="#live">Siaran langsung</a> · <a href="https://t.me/madahaudio">Audio kuliah</a> · <a href="https://t.me/madahperlis">Telegram</a></span>
 </div></div>
 
 <header><div class="wrap">
@@ -263,10 +284,26 @@ a[href^="https://wa.me"],a[href^="tel:"]{unicode-bidi:isolate;direction:ltr;disp
     <div class="ar" lang="ar" dir="rtl" style="align-self:flex-start">مدرسة دار الحديث</div>
     <h1>Madrasah Dar Al-Hadith</h1>
     <p>Adab, ilmu, amal dan dakwah, berteraskan al-Quran dan as-Sunnah, sesuai dengan kefahaman generasi awal ummah.</p>
-    <div class="cta"><a class="btn gold" href="#kelas">Kelas pengajian</a><a class="btn line" href="https://t.me/madahlive">Dengar secara langsung</a></div>
+    <div class="cta"><a class="btn gold" href="#kelas">Kelas pengajian</a><a class="btn line" href="#live">Dengar secara langsung</a></div>
     <div class="next" id="nextinfo"><small>Ceramah Bulanan</small><b>Hari Ahad, sebulan sekali</b>11.15 pagi hingga 12.00 tengah hari · terbuka kepada muslimin dan muslimat</div>
   </div>
 </section>
+
+<section class="band" id="live"><div class="wrap">
+  <h2>Siaran langsung</h2>
+  <p class="lead">Dengar kuliah asatizah MADAH secara langsung dari masjid, terus di laman ini.</p>
+  <div class="lv" id="lv" data-s="off">
+    <button type="button" class="lvplay" id="lvplay" aria-label="Dengar siaran langsung" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="lvt">
+      <span class="lvst" id="lvst">Tiada siaran</span>
+      <b id="lvtitle">Tiada siaran langsung sekarang</b>
+      <p id="lvmsg">Pemain ini akan aktif sendiri apabila siaran bermula.</p>
+      <div class="lvbar" id="lvbar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="lvvol" min="0" max="1" step="0.05" value="1" aria-label="Kelantangan"></div>
+      <div class="lvnext" id="lvnext" hidden><small>Siaran seterusnya</small><span id="lvnextt"></span></div>
+    </div>
+    <audio id="lvaud" preload="none"></audio>
+  </div>
+</div></section>
 
 <section class="band" id="pengumuman"><div class="wrap">
   <h2>Pengumuman terkini</h2>
@@ -499,6 +536,7 @@ const K=[
 ['Sabtu','Maghrib','Penyucian Jiwa','Ust. Abu Anas Khairullamin','Talbīs Iblīs','Minggu 2 & 4','Masjid Ameer Fawwaz','Simpang Empat, Kangar','W2ebzUX7hzapzsSu9',0],
 ['Sabtu','Isyak','Tauhid','Ust. Abu Hammad Fawwaz','Kenali Tuhanmu, Sebagaimana Diwahyukan','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar','SiKxs2sa3BKfUcfU9',1]
 ];
+  window.MADAH_KULIAH=K;
   const days=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
   let day=days[new Date().getDay()],who='';
   try{who=localStorage.getItem('madah-ust')||''}catch(e){}
@@ -511,7 +549,7 @@ const K=[
     const rows=K.filter(k=>k[0]===day&&(!who||k[3]===who));
     if(!rows.length){kul.innerHTML='<p class="empty">Tiada kuliah pada hari ini untuk penceramah yang dipilih.</p>';return}
     kul.innerHTML=['Subuh','Maghrib','Isyak'].map(w=>{const r=rows.filter(k=>k[1]===w);if(!r.length)return'';
-      return `<span class="waktu">${day} · Waktu ${w}</span><div class="kgrid">`+r.map(k=>`<div class="kc"><h3>${esc(k[2])}${k[9]?' <a class="live" href="https://t.me/madahlive">LIVE</a>':''}</h3><div class="u">${esc(k[3])}</div><div class="k">${esc(k[4])}</div><div class="f">${esc(k[5])}</div><span class="m"><a href="https://maps.app.goo.gl/${k[8]}">${esc(k[6])}</a>, ${esc(k[7])}</span></div>`).join('')+'</div>'}).join('');
+      return `<span class="waktu">${day} · Waktu ${w}</span><div class="kgrid">`+r.map(k=>`<div class="kc"><h3>${esc(k[2])}${k[9]?' <a class="live" href="#live">LIVE</a>':''}</h3><div class="u">${esc(k[3])}</div><div class="k">${esc(k[4])}</div><div class="f">${esc(k[5])}</div><span class="m"><a href="https://maps.app.goo.gl/${k[8]}">${esc(k[6])}</a>, ${esc(k[7])}</span></div>`).join('')+'</div>'}).join('');
   };
   tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=b.dataset.d;draw()}});
   sel.addEventListener('change',()=>{who=sel.value;try{localStorage.setItem('madah-ust',who)}catch(e){}draw()});
@@ -631,6 +669,91 @@ const K=[
   });
   let rw=innerWidth;addEventListener('resize',()=>{if(cur&&innerWidth!==rw){rw=innerWidth;place(cur)}});
   const h=location.hash.slice(1);if(P.some(p=>p.id===h))openP(h);
+}
+</script>
+<script>
+/* ===== Siaran langsung MADAH =====
+   Alamat pelayan siaran: tukar di SATU tempat ini sahaja (tanpa https://).
+   Mesti sama dengan "Alamat pelayan live" dalam aplikasi MADAH. */
+const PELAYAN_LIVE = 'live.halaqah.space';
+{
+  const HLS_JS='https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.light.min.js';
+  const URL_HLS=PELAYAN_LIVE?`https://${PELAYAN_LIVE}/live/madah/index.m3u8`:'';
+  const $=id=>document.getElementById(id);
+  const box=$('lv'),btn=$('lvplay'),aud=$('lvaud'),st=$('lvst'),title=$('lvtitle'),msg=$('lvmsg'),bar=$('lvbar'),vol=$('lvvol'),nx=$('lvnext');
+  const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_STOP='<rect x="6" y="6" width="12" height="12" rx="1.5"/>';
+  let live=false,main=false,hls=null,timer=null;
+  // Tukar teks dengan nod baharu supaya terjemahan (i18n.js) ikut berubah
+  const txt=(el,t)=>{if(el.dataset.t!==t){el.dataset.t=t;el.textContent=t}};
+
+  // Kuliah LIVE seterusnya, diambil dari jadual kuliah laman ini
+  const WAKTU={Subuh:[6,15],Maghrib:[19,30],Isyak:[21,0]},HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+  function seterusnya(){
+    const now=new Date();let best=null,bd=Infinity;
+    for(const k of (window.MADAH_KULIAH||[])){
+      const w=WAKTU[k[1]];if(!k[9]||!w)continue;
+      const t=new Date(now);t.setDate(now.getDate()+(HARI.indexOf(k[0])-now.getDay()+7)%7);t.setHours(w[0],w[1],0,0);
+      if(t<now)t.setDate(t.getDate()+7);
+      if(t-now<bd){bd=t-now;best=k}
+    }
+    return best;
+  }
+  function papar(){
+    const on=live||main;
+    box.dataset.s=on?'on':'off';
+    btn.disabled=!on;
+    btn.querySelector('svg').innerHTML=main?ICON_STOP:ICON_PLAY;
+    btn.setAttribute('aria-pressed',main);
+    bar.hidden=!main;
+    if(on){
+      txt(st,'Sedang live');
+      txt(title,main?'Sedang mendengar siaran langsung':'Siaran langsung sedang berlangsung');
+      txt(msg,main?'Tekan butang untuk berhenti.':'Tekan butang main untuk mendengar.');
+      nx.hidden=true;
+    }else{
+      txt(st,'Tiada siaran');
+      txt(title,'Tiada siaran langsung sekarang');
+      txt(msg,'Pemain ini akan aktif sendiri apabila siaran bermula.');
+      const k=seterusnya();nx.hidden=!k;
+      if(k)txt($('lvnextt'),`${k[0]} · Waktu ${k[1]} · ${k[2]} · ${k[3]} · ${k[6]}`);
+    }
+  }
+  // Ada siaran jika senarai main HLS boleh dibaca (pelayan beri 404 bila tiada siaran)
+  async function semak(){
+    if(!URL_HLS||main)return;
+    let ada=false;
+    try{ada=(await fetch(URL_HLS,{cache:'no-store'})).ok}catch(e){/* pelayan tidak dapat dicapai: anggap tiada siaran */}
+    if(ada!==live){live=ada;papar()}
+  }
+  // Semak setiap 30 saat, hanya ketika halaman sedang dibuka
+  function jadual(){clearInterval(timer);if(!document.hidden)timer=setInterval(semak,30000)}
+  document.addEventListener('visibilitychange',()=>{jadual();if(!document.hidden)semak()});
+
+  const muat=()=>window.Hls?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=HLS_JS;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  function henti(putus){
+    if(hls){hls.destroy();hls=null}
+    aud.pause();aud.removeAttribute('src');aud.load();
+    main=false;if(putus)live=false;papar();if(putus)semak();
+  }
+  async function mula(){
+    main=true;papar();txt(msg,'Sedang menyambung...');
+    try{
+      if(window.MediaSource||window.ManagedMediaSource){
+        await muat();
+        hls=new Hls({liveSyncDurationCount:3,manifestLoadingMaxRetry:4,levelLoadingMaxRetry:6,fragLoadingMaxRetry:6});
+        hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)henti(true)});
+        hls.loadSource(URL_HLS);hls.attachMedia(aud);
+      }else if(aud.canPlayType('application/vnd.apple.mpegurl')){aud.src=URL_HLS}
+      else throw new Error('Pelayar tidak menyokong HLS');
+      await aud.play();
+      txt(msg,'Tekan butang untuk berhenti.');
+    }catch(e){console.warn('siaran',e);henti(true)}
+  }
+  btn.addEventListener('click',()=>main?henti(false):mula());
+  aud.addEventListener('error',()=>{if(main&&!hls)henti(true)});
+  aud.addEventListener('ended',()=>{if(main)henti(true)});
+  vol.addEventListener('input',()=>{aud.volume=+vol.value});
+  papar();semak();jadual();
 }
 </script>
 <script src="i18n.js"></script>
