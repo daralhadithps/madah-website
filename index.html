@@ -72,6 +72,9 @@ nav a:hover{color:var(--goldt);background:var(--alt)}
 .quick .more{display:inline-block;margin-top:12px;color:var(--goldt);font-weight:600;font-size:15px}
 .quick a[aria-expanded="true"]{border:2px solid var(--gold);background:#fbf6ec}
 .quick a[aria-expanded="true"] .more b{display:inline-block;transform:rotate(180deg)}
+.quick.q5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.quick.q5 a{padding:20px}
+@media(max-width:1100px){.quick.q5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.quick.q5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .panel{border-top:3px solid var(--gold);background:#fff}
 .pclose{grid-column:1/-1;text-align:center;margin:36px 0 0}.pclose .btn{color:var(--ink)}
 @media(max-width:460px){.quick{gap:10px}.quick a{padding:16px}.quick p{display:none}}
@@ -258,14 +261,16 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <div class="quick">
+  <div class="quick q5">
     <a href="#tentang" data-p="tentang" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><h3>Tentang kami</h3><p>Sejarah MADAH dari surau ke premis sendiri.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
     <a href="#dakwah" data-p="dakwah" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Dakwah kami</h3><p>Asas dan manhaj dakwah madrasah.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
     <a href="#kelas" data-p="kelas" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><h3>Kelas pengajian</h3><p>Empat peringkat kelas dan jadual harian.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
     <a href="#kuliah" data-p="kuliah" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M7 17h3M13 13h4"/></svg><h3>Jadual</h3><p>Jadual kuliah di masjid dan waktu solat.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
     <a href="#penceramah" data-p="penceramah" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><h3>Barisan asatizah</h3><p>Para asatizah yang menyampaikan kuliah.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
     <a href="#ceramah" data-p="ceramah" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Ceramah bulanan dan mingguan</h3><p>Ceramah setiap Ahad di madrasah.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
+    <a href="#program" data-p="program" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><h3>Program khas</h3><p>Syeikh tetamu dan program ilmu.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
     <a href="#syura" data-p="syura" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6" r="2.6"/><circle cx="5" cy="15" r="2.6"/><circle cx="19" cy="15" r="2.6"/><path d="M12 9v3M7.3 13.6 10 12M16.7 13.6 14 12"/></svg><h3>Syura dan pentadbiran</h3><p>Pengurusan dan dasar madrasah.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
+    <a href="#dengar" data-p="dengar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><h3>Laman rasmi</h3><p>Saluran Telegram, Live dan Audio.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
     <a href="#hubungi" data-p="hubungi" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><h3>Hubungi kami</h3><p>Alamat, telefon dan peta.</p><span class="more">Lihat maklumat <b>▾</b></span></a>
   </div>
 </div></section>
@@ -348,11 +353,35 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
 <p class="pclose"><button type="button" class="btn line" data-close>Tutup ▴</button></p>
 </div></section>
 
+<section class="band panel" id="program" hidden><div class="wrap">
+  <h2>Program khas dan tetamu</h2>
+  <p class="lead">Antara program ilmu yang pernah dianjurkan oleh MADAH.</p>
+  <div class="prog">
+    <div><small>7 hingga 9 November 2026</small><b>Syaikh Zayid Al-Wushabi dan Syaikh Abu Abdirrahman Az-Zu'kury</b><p>Siri muhadarah dengan terjemahan Bahasa Melayu, termasuk "Keteguhan dalam Zaman Fitnah".</p></div>
+    <div><small>2 hingga 4 Ogos 2026</small><b>Syeikh Ahmad bin Uthman Al-Adeni</b><p>Lima muhadarah, antaranya Kepentingan Tauhid dan Nasihat untuk Wanita.</p></div>
+    <div><small>Setiap Ramadan</small><b>Qiyam Ramadan</b><p>Solat malam berjemaah sepanjang Ramadan bersama MADAH dan Masjid Sirajuddin.</p></div>
+    <div><small>Setiap bulan</small><b>Daurah bulanan Ustaz Zulhizam</b><p>Bacaan 200 Soal Jawab Aqidah, Hadis 40, Tafsir dan Zikir-Zikir Sahih.</p></div>
+    <div><small>Malam, melalui Google Meet</small><b>Kelas malam Ust Abu Hammad</b><p>Siri "Kenali Tuhanmu" selepas Isyak, disiarkan secara langsung.</p></div>
+  </div>
+<p class="pclose"><button type="button" class="btn line" data-close>Tutup ▴</button></p>
+</div></section>
+
 <section class="band panel" id="syura" hidden><div class="wrap">
   <h2>Syura dan pentadbiran</h2>
   <div class="news two" style="margin-top:28px">
     <article><div class="t"><h3>Syura MADAH</h3><p>Jawatankuasa yang menentukan dasar-dasar madrasah, dianggotai secara tetap oleh lapan ahli mesyuarat penubuhan.</p></div></article>
     <article><div class="t"><h3>Pentadbiran</h3><p>Pengurusan terbuka dengan konsep taawun di bawah seliaan Mudir, yang melaksanakan dasar yang ditetapkan oleh Syura dan menguruskan aktiviti dakwah, pembangunan dan penyelenggaraan sesuai dengan tuntutan semasa.</p></div></article>
+  </div>
+<p class="pclose"><button type="button" class="btn line" data-close>Tutup ▴</button></p>
+</div></section>
+
+<section class="band panel" id="dengar" hidden><div class="wrap">
+  <h2>Laman rasmi MADAH</h2>
+  <p class="lead">Sertai dan sebarkan pautan-pautan ini kepada masyarakat.</p>
+  <div class="chan">
+    <a href="https://t.me/madahperlis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3L2 11l7 2 2 7 4-5 5 4z"/><path d="M9 13l13-10"/></svg><h3>Telegram</h3><p>Laman utama bagi info umum.</p><span>t.me/madahperlis</span></a>
+    <a href="https://t.me/madahlive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg><h3>Telegram Live</h3><p>Siaran langsung kelas pengajian online oleh para dai MADAH.</p><span>t.me/madahlive</span></a>
+    <a href="https://t.me/madahaudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><h3>Telegram Audio</h3><p>Rakaman ceramah, pengajian dan lain-lain.</p><span>t.me/madahaudio</span></a>
   </div>
 <p class="pclose"><button type="button" class="btn line" data-close>Tutup ▴</button></p>
 </div></section>
@@ -379,29 +408,7 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
 <p class="pclose"><button type="button" class="btn line" data-close>Tutup ▴</button></p>
 </div></section>
 
-<section class="band alt" id="dengar"><div class="wrap">
-  <h2>Laman rasmi MADAH</h2>
-  <p class="lead">Sertai dan sebarkan pautan-pautan ini kepada masyarakat.</p>
-  <div class="chan">
-    <a href="https://t.me/madahperlis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3L2 11l7 2 2 7 4-5 5 4z"/><path d="M9 13l13-10"/></svg><h3>Telegram</h3><p>Laman utama bagi info umum.</p><span>t.me/madahperlis</span></a>
-    <a href="https://t.me/madahlive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg><h3>Telegram Live</h3><p>Siaran langsung kelas pengajian online oleh para dai MADAH.</p><span>t.me/madahlive</span></a>
-    <a href="https://t.me/madahaudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><h3>Telegram Audio</h3><p>Rakaman ceramah, pengajian dan lain-lain.</p><span>t.me/madahaudio</span></a>
-  </div>
-</div></section>
-
-<section class="band" id="program"><div class="wrap">
-  <h2>Program khas dan tetamu</h2>
-  <p class="lead">Antara program ilmu yang pernah dianjurkan oleh MADAH.</p>
-  <div class="prog">
-    <div><small>7 hingga 9 November 2026</small><b>Syaikh Zayid Al-Wushabi dan Syaikh Abu Abdirrahman Az-Zu'kury</b><p>Siri muhadarah dengan terjemahan Bahasa Melayu, termasuk "Keteguhan dalam Zaman Fitnah".</p></div>
-    <div><small>2 hingga 4 Ogos 2026</small><b>Syeikh Ahmad bin Uthman Al-Adeni</b><p>Lima muhadarah, antaranya Kepentingan Tauhid dan Nasihat untuk Wanita.</p></div>
-    <div><small>Setiap Ramadan</small><b>Qiyam Ramadan</b><p>Solat malam berjemaah sepanjang Ramadan bersama MADAH dan Masjid Sirajuddin.</p></div>
-    <div><small>Setiap bulan</small><b>Daurah bulanan Ustaz Zulhizam</b><p>Bacaan 200 Soal Jawab Aqidah, Hadis 40, Tafsir dan Zikir-Zikir Sahih.</p></div>
-    <div><small>Malam, melalui Google Meet</small><b>Kelas malam Ust Abu Hammad</b><p>Siri "Kenali Tuhanmu" selepas Isyak, disiarkan secara langsung.</p></div>
-  </div>
-</div></section>
-
-<section class="band alt" id="galeri"><div class="wrap">
+<section class="band" id="galeri"><div class="wrap">
   <h2>Galeri madrasah</h2>
   <p class="lead">Premis MADAH di Jalan Kaki Bukit, Kangar.</p>
   <div class="gal2">
