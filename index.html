@@ -89,7 +89,7 @@ nav a:hover{color:var(--goldt);background:var(--alt)}
 @media(max-width:1000px){.sched{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .pray{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px}
 .pray div{border-radius:12px;background:var(--card);border:1px solid var(--line);padding:14px;text-align:center}
-.pray div.on{background:#000;color:#fff;border-color:var(--gold)}
+.pray div.on{background:#fbf6ec;color:var(--ink);border:2px solid var(--gold)}.pray div.on span{color:var(--goldt);font-weight:600}
 .pray span{display:block;font-size:15px;opacity:.85}.pray b{font-family:Montserrat;font-size:26px}
 @media(max-width:700px){.pray{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ppl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
@@ -302,9 +302,9 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="filt"><label for="ustf">Penceramah</label><select id="ustf"><option value="">Semua penceramah</option></select></div>
   <div id="kul"></div>
-  <div hidden>
+  <div id="praybox" hidden>
   <h3 style="margin:36px 0 4px;color:var(--goldt)">Waktu solat Kangar hari ini</h3>
-  <p class="todo" style="margin:0 0 6px">Waktu contoh. Website sebenar akan mengambil waktu terus dari e-Solat JAKIM (zon Perlis).</p>
+  <p style="margin:0 0 6px;color:var(--mute);font-size:15px" id="praysrc">Sumber: e-Solat JAKIM, zon PLS01 (Kangar, Padang Besar, Arau).</p>
   <div class="pray" id="pray"></div>
   </div>
 </div></section>
@@ -478,10 +478,18 @@ const K=[
   const tday=K.filter(k=>k[0]===days[new Date().getDay()]);
   const nx=document.getElementById('nextinfo');
   if(nx)nx.innerHTML=`<small>Kuliah hari ini</small><b>${tday.length} kuliah di ${new Set(tday.map(k=>k[6])).size} masjid</b><a href="#kuliah" style="color:var(--goldt)">Lihat jadual hari ini</a>`;
-  const pr=[['Subuh','06:06'],['Syuruk','07:24'],['Zohor','13:17'],['Asar','16:39'],['Maghrib','19:09'],['Isyak','20:24']];
-  const now=new Date(),m=now.getHours()*60+now.getMinutes();
-  const on=pr.findIndex(([,x])=>{const[h,mm]=x.split(':');return h*60+ +mm>m});
-  document.getElementById('pray').innerHTML=pr.map(([n,x],i)=>`<div class="${i===on?'on':''}"><span>${n}</span><b>${x}</b></div>`).join('');
+  (async()=>{
+    const N=['Subuh','Syuruk','Zohor','Asar','Maghrib','Isyak'];
+    const kl=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+    const ymd=`${kl.year}-${kl.month}-${kl.day}`,m=+kl.hour*60+ +kl.minute;
+    let t=null;
+    try{const r=await fetch('solat-pls01.json');if(r.ok)t=(await r.json())[ymd]}catch(e){}
+    if(!t){try{const r=await fetch('https://www.e-solat.gov.my/index.php?r=esolatApi/TakwimSolat&period=today&zone=PLS01');const j=await r.json();const x=j.prayerTime[0];t=['fajr','syuruk','dhuhr','asr','maghrib','isha'].map(k=>x[k].slice(0,5))}catch(e){}}
+    if(!t)return;
+    const on=t.findIndex(x=>{const[h,mm]=x.split(':');return h*60+ +mm>m});
+    document.getElementById('pray').innerHTML=t.map((x,i)=>`<div class="${i===on?'on':''}"><span>${N[i]}</span><b>${x}</b></div>`).join('');
+    document.getElementById('praybox').hidden=false;
+  })();
   const BUL=[
     [1,'Kelebihan Tauhid','Ustaz Mohd Khairul Amin bin Mohd Nawi','11 Ogos 2024'],
     [2,'Beberapa Sebab Dilapangkan Dada','Ust. Wan Shahir','8 September 2024'],
