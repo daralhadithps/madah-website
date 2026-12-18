@@ -75,6 +75,7 @@ nav a:hover{color:var(--goldt);background:var(--alt)}
 .quick.q5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.quick.q5 a{padding:20px}
 @media(max-width:1100px){.quick.q5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.quick.q5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.quick>.panel{grid-column:1/-1;padding:clamp(24px,4vw,48px) clamp(14px,3vw,40px);border:2px solid var(--gold);border-radius:16px;box-shadow:0 8px 26px rgba(0,0,0,.08);scroll-margin-top:90px}
 .panel{border-top:3px solid var(--gold);background:#fff}
 .pclose{grid-column:1/-1;text-align:center;margin:36px 0 0}.pclose .btn{color:var(--ink)}
 @media(max-width:460px){.quick{gap:10px}.quick a{padding:16px}.quick p{display:none}}
@@ -576,18 +577,42 @@ const K=[
 </script>
 <script>
 {
-  const P=[...document.querySelectorAll('.panel')],C=[...document.querySelectorAll('.quick [data-p]')];
-  const openP=(id,scroll=true)=>{P.forEach(p=>p.hidden=p.id!==id);C.forEach(c=>c.setAttribute('aria-expanded',c.dataset.p===id));const el=document.getElementById(id);if(el&&scroll)el.scrollIntoView({behavior:'smooth'})};
-  const closeP=()=>{P.forEach(p=>p.hidden=true);C.forEach(c=>c.setAttribute('aria-expanded','false'));document.querySelector('.quick').scrollIntoView({behavior:'smooth',block:'center'})};
+  const P=[...document.querySelectorAll('.panel')],C=[...document.querySelectorAll('.quick [data-p]')],Q=document.querySelector('.quick');
+  const hdr=()=>{const h=document.querySelector('header');return h?h.getBoundingClientRect().height:0};
+  const go=el=>{
+    const se=document.scrollingElement||document.documentElement;
+    if(se.scrollHeight>innerHeight+5){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-hdr()-12,behavior:'smooth'})}
+    else el.scrollIntoView({block:'start',behavior:'smooth'});
+  };
+  let cur=null;
+  const place=id=>{
+    const card=C.find(c=>c.dataset.p===id),p=P.find(p=>p.id===id);if(!card||!p)return p;
+    const top=card.offsetTop;let last=card;
+    for(const c of C){if(c.offsetTop===top&&C.indexOf(c)>C.indexOf(last))last=c}
+    last.after(p);return p;
+  };
+  const openP=(id,scroll=true)=>{
+    P.forEach(p=>p.hidden=true);
+    const p=place(id);if(!p)return;
+    p.hidden=false;cur=id;
+    C.forEach(c=>c.setAttribute('aria-expanded',c.dataset.p===id));
+    if(scroll)requestAnimationFrame(()=>go(p));
+  };
+  const closeP=()=>{
+    const card=C.find(c=>c.dataset.p===cur);
+    P.forEach(p=>p.hidden=true);C.forEach(c=>c.setAttribute('aria-expanded','false'));cur=null;
+    if(card)requestAnimationFrame(()=>go(card));
+  };
   window.openP=openP;
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-close]')){closeP();return}
     const a=e.target.closest('a[href^="#"]');if(!a)return;
     const id=a.getAttribute('href').slice(1),p=P.find(p=>p.id===id);if(!p)return;
     e.preventDefault();
-    if(a.dataset.p&&!p.hidden){closeP();return}
+    if(a.dataset.p&&cur===id){closeP();return}
     openP(id);history.replaceState(null,'','#'+id);
   });
+  let rw=innerWidth;addEventListener('resize',()=>{if(cur&&innerWidth!==rw){rw=innerWidth;place(cur)}});
   const h=location.hash.slice(1);if(P.some(p=>p.id===h))openP(h);
 }
 </script>
