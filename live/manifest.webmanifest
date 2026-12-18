@@ -1,0 +1,18 @@
+{
+  "name": "MADAH Live",
+  "short_name": "MADAH Live",
+  "description": "Siaran langsung kuliah asatizah Madrasah Dar Al-Hadith (MADAH), Perlis.",
+  "lang": "ms",
+  "id": "/live/",
+  "start_url": "/live/",
+  "scope": "/live/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7f7",
+  "theme_color": "#0E6377",
+  "icons": [
+    {"src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
