@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Draf website MADAH</title>
-<meta name="claude:search" content="Draf laman web sebuah madrasah: sejarah, dakwah, kelas pengajian empat peringkat, jadual kuliah mingguan mengikut hari dan penceramah, jadual pengajian harian, pengumuman terkini, poster ceramah bulanan dan mingguan, program khas, ahli syura, galeri premis dan maklumat hubungan. Kepala hitam dan bahagian depan bergambar bangunan dengan lapisan gelap, diikuti bahagian isi yang cerah dengan tajuk serif emas.">
+<title>Madrasah Dar Al-Hadith (MADAH), Kangar, Perlis</title>
+<meta name="description" content="Madrasah Dar Al-Hadith (MADAH), Kangar, Perlis: kelas pengajian percuma, jadual kuliah asatizah di masjid-masjid Perlis, ceramah bulanan dan mingguan, serta siaran langsung.">
+<link rel="icon" type="image/png" href="logo.png">
+<meta property="og:title" content="Madrasah Dar Al-Hadith (MADAH)">
+<meta property="og:description" content="Ilmu, amal dan dakwah, berteraskan al-Quran dan as-Sunnah, sesuai dengan kefahaman generasi awal ummah.">
+<meta property="og:image" content="https://madah.halaqah.space/img/hero.jpg">
+<meta property="og:url" content="https://madah.halaqah.space/">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -239,7 +245,7 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
 <section class="band alt"><div class="wrap">
   <div class="quick">
     <a href="#kelas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><h3>Kelas pengajian</h3><p>Tadika, Rendah, Menengah dan Tinggi.</p></a>
-    <a href="#ceramah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h3>Ceramah bulanan</h3><p>Sebulan sekali pada hari Ahad di madrasah.</p></a>
+    <a href="#ceramah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h3>Ceramah Ahad</h3><p>Ceramah bulanan dan mingguan setiap hari Ahad di madrasah.</p></a>
     <a href="#dengar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg><h3>Audio kuliah</h3><p>Rakaman ceramah dan pengajian lepas.</p></a>
     <a href="#dengar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg><h3>Siaran langsung</h3><p>Kelas online oleh para dai MADAH.</p></a>
   </div>
@@ -296,9 +302,11 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="filt"><label for="ustf">Penceramah</label><select id="ustf"><option value="">Semua penceramah</option></select></div>
   <div id="kul"></div>
+  <div hidden>
   <h3 style="margin:36px 0 4px;color:var(--goldt)">Waktu solat Kangar hari ini</h3>
   <p class="todo" style="margin:0 0 6px">Waktu contoh. Website sebenar akan mengambil waktu terus dari e-Solat JAKIM (zon Perlis).</p>
   <div class="pray" id="pray"></div>
+  </div>
 </div></section>
 
 <section class="band" id="penceramah"><div class="wrap">
@@ -390,7 +398,7 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
 <footer>
   <div class="wrap">
     <div><img src="logo.png" alt="Logo MADAH"><p style="margin:14px 0 0;max-width:34ch;font-size:16px">Madrasah Dar Al-Hadith. Lot 508, Jalan Kaki Bukit, 01000 Kangar, Perlis. Berdaftar dengan JAIPs.</p></div>
-    <div><h3>Halaman</h3><ul><li><a href="#tentang">Tentang</a></li><li><a href="#kelas">Kelas pengajian</a></li><li><a href="#kuliah">Jadual kuliah</a></li><li><a href="#ceramah">Ceramah bulanan</a></li><li><a href="#pengumuman">Pengumuman</a></li><li><a href="#program">Program khas</a></li><li><a href="#syura">Syura MADAH</a></li><li><a href="#hubungi">Hubungi</a></li></ul></div>
+    <div><h3>Halaman</h3><ul><li><a href="#tentang">Tentang</a></li><li><a href="#kelas">Kelas pengajian</a></li><li><a href="#kuliah">Jadual kuliah</a></li><li><a href="#ceramah">Ceramah</a></li><li><a href="#pengumuman">Pengumuman</a></li><li><a href="#program">Program khas</a></li><li><a href="#syura">Syura MADAH</a></li><li><a href="#hubungi">Hubungi</a></li></ul></div>
     <div><h3>Telegram</h3><ul><li><a href="https://t.me/madahperlis">MADAH Perlis</a></li><li><a href="https://t.me/madahlive">MADAH Live</a></li><li><a href="https://t.me/madahaudio">MADAH Audio</a></li></ul></div>
     <div><h3>Media sosial</h3><ul><li><a href="https://x.com/madahps">X</a></li><li><a href="https://threads.net/@madahperlis">Threads</a></li></ul></div>
   </div>
