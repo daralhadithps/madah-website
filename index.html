@@ -344,9 +344,11 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
 </div></section>
 
 <section class="band alt" id="syura"><div class="wrap">
-  <h2>Syura MADAH</h2>
-  <p class="lead">Jawatankuasa yang menentukan dasar-dasar madrasah, dianggotai secara tetap oleh lapan ahli mesyuarat penubuhan.</p>
-  <div class="syura" id="syuralist"></div>
+  <h2>Syura dan pentadbiran</h2>
+  <div class="news two" style="margin-top:28px">
+    <article><div class="t"><h3>Syura MADAH</h3><p>Jawatankuasa yang menentukan dasar-dasar madrasah, dianggotai secara tetap oleh lapan ahli mesyuarat penubuhan.</p></div></article>
+    <article><div class="t"><h3>Pentadbiran</h3><p>Pengurusan terbuka dengan konsep taawun di bawah seliaan Mudir, yang melaksanakan dasar yang ditetapkan oleh Syura dan menguruskan aktiviti dakwah, pembangunan dan penyelenggaraan sesuai dengan tuntutan semasa.</p></div></article>
+  </div>
 </div></section>
 
 <section class="band" id="program"><div class="wrap">
@@ -398,7 +400,7 @@ blockquote{margin:0 auto;max-width:860px;text-align:center;font:600 clamp(24px,3
 <footer>
   <div class="wrap">
     <div><img src="logo.png" alt="Logo MADAH"><p style="margin:14px 0 0;max-width:34ch;font-size:16px">Madrasah Dar Al-Hadith. Lot 508, Jalan Kaki Bukit, 01000 Kangar, Perlis. Berdaftar dengan JAIPs.</p></div>
-    <div><h3>Halaman</h3><ul><li><a href="#tentang">Tentang</a></li><li><a href="#kelas">Kelas pengajian</a></li><li><a href="#kuliah">Jadual kuliah</a></li><li><a href="#ceramah">Ceramah</a></li><li><a href="#pengumuman">Pengumuman</a></li><li><a href="#program">Program khas</a></li><li><a href="#syura">Syura MADAH</a></li><li><a href="#hubungi">Hubungi</a></li></ul></div>
+    <div><h3>Halaman</h3><ul><li><a href="#tentang">Tentang</a></li><li><a href="#kelas">Kelas pengajian</a></li><li><a href="#kuliah">Jadual kuliah</a></li><li><a href="#ceramah">Ceramah</a></li><li><a href="#pengumuman">Pengumuman</a></li><li><a href="#program">Program khas</a></li><li><a href="#syura">Syura dan pentadbiran</a></li><li><a href="#hubungi">Hubungi</a></li></ul></div>
     <div><h3>Telegram</h3><ul><li><a href="https://t.me/madahperlis">MADAH Perlis</a></li><li><a href="https://t.me/madahlive">MADAH Live</a></li><li><a href="https://t.me/madahaudio">MADAH Audio</a></li></ul></div>
     <div><h3>Media sosial</h3><ul><li><a href="https://x.com/madahps">X</a></li><li><a href="https://threads.net/@madahperlis">Threads</a></li></ul></div>
   </div>
@@ -546,8 +548,6 @@ const K=[
     jhar.innerHTML=(j==='l'?LEL:PER).map(([h,rows])=>`<div class="jday"><h4>${esc(h)}</h4>`+rows.map(r=>`<div class="jrow"><span class="t">${esc(r[0])}</span><span><b>${esc(r[1])}</b><small>${esc(r[2])}</small></span><span>${esc(r[3])}</span><span><small>${esc(r[4])}</small></span></div>`).join('')+'</div>').join('')+`<p class="todo center">Sumber: jadual pengajian harian ${j==='l'?'(Oktober 2026)':'kelas perempuan (Disember 2026)'} di saluran Telegram MADAH.</p>`};
   jtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawJ(b.dataset.j)});
   drawJ('l');
-  const sy=[['Pengerusi','Ustaz Mohd Khairullamin bin Mohd Nawi'],['Timbalan Pengerusi','Ustaz Muhammad Zahiruddin bin Zakaria'],['Mudir','Ustaz Mohd Auzaie bin Zulhizam'],['Setiausaha','Ustaz Muammar bin Hasan'],['Bendahari','Saudara Faiz'],['AJK','Ustaz Wan Shahir Husairil bin Wan Perwira'],['AJK','Ustaz Zulhizam bin Mohd Hashim'],['AJK','Saudara Abdul Rahman bin Mat Piah']];
-  document.getElementById('syuralist').innerHTML=sy.map(([r,n])=>`<div><small>${r}</small><b>${esc(n)}</b></div>`).join('');
 }
 </script>
 </body>
