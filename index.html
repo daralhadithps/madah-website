@@ -473,8 +473,8 @@ const K=[
   sel.addEventListener('change',()=>{who=sel.value;try{localStorage.setItem('madah-ust',who)}catch(e){}draw()});
   draw();
   const ppl=document.getElementById('ppl');
-  ppl.innerHTML=names.map(n=>{const c=K.filter(k=>k[3]===n).length,p=n.replace(/^Ust\.\s+/,'').split(' ');const ini=(p[1]?p[1][0]:'')+(p[2]?p[2][0]:'');return `<button data-n="${esc(n)}"><i>${esc(ini.toUpperCase())}</i><b>${esc(n)}</b><small>${c} kuliah seminggu</small></button>`}).join('');
-  ppl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.n;sel.value=who;const d=days.find(d=>K.some(k=>k[0]===d&&k[3]===who&&d===day))||days.find(d=>K.some(k=>k[0]===d&&k[3]===who));day=d;draw();document.getElementById('kuliah').scrollIntoView()});
+  ppl.innerHTML=names.map(n=>{const c=K.filter(k=>k[3]===n).length,p=n.replace(/^Ust\.\s+/,'').split(' ');const ini=(p[1]?p[1][0]:'')+(p[2]?p[2][0]:'');return `<button data-n="${esc(n)}"><i>${esc(ini.toUpperCase())}</i><b>${esc(n)}</b><small>${c} kuliah seminggu</small></button>`}).join('')+`<button data-go="ceramah"><i>H</i><b>Ust. Hamzah</b><small>Ceramah Mingguan di madrasah</small></button>`;
+  ppl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){const t=document.querySelector('#ctabs [data-c=m]');if(t)t.click();document.getElementById('ceramah').scrollIntoView();return}who=b.dataset.n;sel.value=who;const d=days.find(d=>K.some(k=>k[0]===d&&k[3]===who&&d===day))||days.find(d=>K.some(k=>k[0]===d&&k[3]===who));day=d;draw();document.getElementById('kuliah').scrollIntoView()});
   const tday=K.filter(k=>k[0]===days[new Date().getDay()]);
   const nx=document.getElementById('nextinfo');
   if(nx)nx.innerHTML=`<small>Kuliah hari ini</small><b>${tday.length} kuliah di ${new Set(tday.map(k=>k[6])).size} masjid</b><a href="#kuliah" style="color:var(--goldt)">Lihat jadual hari ini</a>`;
