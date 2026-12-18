@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MADAH Live</title>
+<meta name="description" content="Dengar siaran langsung kuliah asatizah Madrasah Dar Al-Hadith (MADAH), Perlis.">
+<meta name="theme-color" content="#0E6377">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MADAH Live">
+<style>
+:root{--teal:#0E6377;--teal2:#0a4c5c;--gold:#E0AE14;--ink:#1f2a30;--mute:#5a6670;--line:#e3e7e9;--bg:#f5f7f7}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+header{background:var(--teal);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:10px;background:#fff;padding:3px}
+header b{font-size:18px;letter-spacing:.02em}
+header small{display:block;opacity:.85;font-size:13px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 20px 24px;max-width:480px;width:100%;margin:0 auto;gap:22px}
+.logo{width:110px;height:auto}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:#e4e8ea;color:#56626b}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+[data-s=on] .st{background:#d61f26;color:#fff}
+[data-s=on] .st::before{background:#fff;animation:dot 1.4s ease-in-out infinite}
+@keyframes dot{50%{opacity:.25}}
+.main{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.play{width:148px;height:148px;border-radius:50%;border:0;background:var(--teal);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(14,99,119,.35);transition:transform .15s}
+.play:active{transform:scale(.96)}
+.play svg{width:64px;height:64px}
+.play:disabled{background:#d7dcdf;color:#98a2a9;box-shadow:none;cursor:default}
+[data-s=on] .play:not(:disabled){box-shadow:0 0 0 8px rgba(224,174,20,.35),0 10px 30px rgba(14,99,119,.35)}
+.play:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1{margin:0;font-size:22px;line-height:1.3}
+#msg{margin:0;color:var(--mute)}
+.vol{display:flex;align-items:center;gap:10px;width:100%;max-width:280px}
+.vol[hidden]{display:none}
+.vol svg{width:22px;height:22px;color:var(--teal);flex:none}
+.vol input{flex:1;accent-color:var(--teal)}
+.card{width:100%;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:16px 18px}
+.card[hidden]{display:none}
+.card small{display:block;color:var(--teal);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.card b{display:block;font-size:17px}
+.card span{display:block;color:var(--mute);font-size:15px}
+.jad{width:100%}
+.jad summary{cursor:pointer;color:var(--teal);font-weight:600;padding:6px 0}
+.jad ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.jad li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.jad li b{display:block}
+.jad li span{color:var(--mute)}
+.pasang{border:0;background:var(--gold);color:#2a2000;font:700 16px system-ui,sans-serif;padding:12px 22px;border-radius:999px;cursor:pointer}
+.pasang[hidden]{display:none}
+footer{text-align:center;padding:12px 20px calc(16px + env(safe-area-inset-bottom));font-size:14px;color:var(--mute)}
+footer a{color:var(--teal)}
+@media(prefers-reduced-motion:reduce){[data-s=on] .st::before{animation:none}.play{transition:none}}
+</style>
+</head>
+<body>
+<header><img src="ikon-192.png" alt=""><div><b>MADAH Live</b><small>Madrasah Dar Al-Hadith, Perlis</small></div></header>
+
+<main id="app" data-s="off">
+  <img class="logo" src="../logo.png" alt="Logo MADAH">
+  <span class="st" id="st">Tiada siaran</span>
+  <div class="main">
+    <button type="button" class="play" id="play" aria-label="Dengar siaran langsung" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <h1 id="title">Tiada siaran langsung sekarang</h1>
+    <p id="msg">Butang akan aktif sendiri apabila siaran bermula.</p>
+    <div class="vol" id="vol" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="volin" min="0" max="1" step="0.05" value="1" aria-label="Kelantangan"></div>
+  </div>
+  <div class="card" id="next" hidden><small>Siaran seterusnya</small><b id="nextb"></b><span id="nexts"></span></div>
+  <button type="button" class="pasang" id="pasang" hidden>Pasang di skrin utama</button>
+  <details class="jad"><summary>Jadual siaran langsung mingguan</summary><ul id="jad"></ul></details>
+  <audio id="aud" preload="none"></audio>
+</main>
+
+<footer><a href="../">Laman web MADAH</a></footer>
+
+<script>
+/* Alamat pelayan siaran (tanpa https://). Mesti sama dengan PELAYAN_LIVE dalam ../index.html */
+const PELAYAN_LIVE='madahlive.duckdns.org';
+const URL_HLS=`https://${PELAYAN_LIVE}/live/madah/index.m3u8`;
+const HLS_JS='hls.light.min.js'; // hls.js 1.7.5 (lesen Apache-2.0)
+
+/* Kuliah bertanda LIVE (salinan dari jadual kuliah di ../index.html).
+   [hari, waktu, bidang, ustaz, kitab, kekerapan, masjid, tempat] */
+const KULIAH=[
+['Ahad','Subuh','Tafsir Al-Quran','Ust. Abu Uwais Auzaie','Tafsir Juzuk 27','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar'],
+['Ahad','Maghrib','Penyucian Jiwa','Ust. Abu Ahmad Shahir','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Al-Mubarak','Tasoh, Padang Besar'],
+['Selasa','Maghrib','Zikir','Ust. Abu Uwais Auzaie','Ḥiṣn al-Muslim','Setiap minggu','Masjid Jabal Al-A‘la','Kampung Melayu, Batu 15, Padang Besar'],
+['Rabu','Maghrib','Fiqh','Ust. Abu Zaid Nazhif','Al-Minaḥ al-ʿAliyyah','Setiap minggu','Masjid Al-Islah','Ngulang, Mata Ayer'],
+['Rabu','Isyak','Tauhid','Ust. Abu Hammad Fawwaz','Kenali Tuhanmu, Sebagaimana Diwahyukan','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar'],
+['Khamis','Maghrib','Sirah','Ust. Abu Soleh Zahirrudin','Al-Raḥīq al-Makhtūm','Setiap minggu','Masjid Al-Hakam','Kok Kelang, Chuping'],
+['Sabtu','Maghrib','Aqidah','Ust. Abu Uwais Auzaie','Nama-Nama Allah','Setiap minggu','Masjid Al-Syakirin','Oran, Mata Ayer'],
+['Sabtu','Isyak','Tauhid','Ust. Abu Hammad Fawwaz','Kenali Tuhanmu, Sebagaimana Diwahyukan','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar']
+];
+const WAKTU={Subuh:[6,15],Maghrib:[19,30],Isyak:[21,0]},HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+
+const $=id=>document.getElementById(id);
+const app=$('app'),btn=$('play'),aud=$('aud'),st=$('st'),title=$('title'),msg=$('msg'),vol=$('vol'),nx=$('next');
+const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_STOP='<rect x="6" y="6" width="12" height="12" rx="1.5"/>';
+let live=false,main=false,hls=null,timer=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('jad').innerHTML=KULIAH.map(k=>`<li><b>${esc(k[0])} · Waktu ${esc(k[1])}</b>${esc(k[2])}: ${esc(k[4])}<br><span>${esc(k[3])} · ${esc(k[6])}, ${esc(k[7])}</span></li>`).join('');
+
+function seterusnya(){
+  const now=new Date();let best=null,bd=Infinity;
+  for(const k of KULIAH){
+    const w=WAKTU[k[1]];if(!w)continue;
+    const t=new Date(now);t.setDate(now.getDate()+(HARI.indexOf(k[0])-now.getDay()+7)%7);t.setHours(w[0],w[1],0,0);
+    if(t<now)t.setDate(t.getDate()+7);
+    if(t-now<bd){bd=t-now;best=k}
+  }
+  return best;
+}
+function papar(){
+  const on=live||main;
+  app.dataset.s=on?'on':'off';
+  btn.disabled=!on;
+  btn.querySelector('svg').innerHTML=main?ICON_STOP:ICON_PLAY;
+  btn.setAttribute('aria-label',main?'Berhenti mendengar':'Dengar siaran langsung');
+  vol.hidden=!main;
+  if(on){
+    st.textContent='Sedang live';
+    title.textContent=main?'Sedang mendengar':'Siaran langsung sedang berlangsung';
+    msg.textContent=main?'Tekan butang untuk berhenti.':'Tekan butang untuk mendengar.';
+    nx.hidden=true;
+  }else{
+    st.textContent='Tiada siaran';
+    title.textContent='Tiada siaran langsung sekarang';
+    msg.textContent='Butang akan aktif sendiri apabila siaran bermula.';
+    const k=seterusnya();nx.hidden=!k;
+    if(k){$('nextb').textContent=`${k[0]} · Waktu ${k[1]} · ${k[2]}`;$('nexts').textContent=`${k[3]} · ${k[6]}, ${k[7]}`}
+  }
+  if('mediaSession' in navigator)navigator.mediaSession.playbackState=main?'playing':'none';
+}
+// Ada siaran jika senarai main HLS boleh dibaca (pelayan beri 404 bila tiada siaran)
+async function semak(){
+  if(main)return;
+  let ada=false;
+  try{ada=(await fetch(URL_HLS,{cache:'no-store'})).ok}catch(e){/* tiada internet atau pelayan tutup */}
+  if(ada!==live){live=ada;papar()}
+}
+// Semak setiap 20 saat ketika aplikasi dibuka sahaja
+function jadual(){clearInterval(timer);if(!document.hidden)timer=setInterval(semak,20000)}
+document.addEventListener('visibilitychange',()=>{jadual();if(!document.hidden){semak();papar()}});
+addEventListener('online',semak);
+
+const muat=()=>window.Hls?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=HLS_JS;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function henti(putus){
+  if(hls){hls.destroy();hls=null}
+  aud.pause();aud.removeAttribute('src');aud.load();
+  main=false;if(putus)live=false;papar();if(putus)semak();
+}
+async function mula(){
+  main=true;papar();msg.textContent='Sedang menyambung...';
+  try{
+    if(window.MediaSource||window.ManagedMediaSource){
+      await muat();
+      hls=new Hls({liveSyncDurationCount:3,manifestLoadingMaxRetry:4,levelLoadingMaxRetry:6,fragLoadingMaxRetry:6});
+      hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)henti(true)});
+      hls.loadSource(URL_HLS);hls.attachMedia(aud);
+    }else if(aud.canPlayType('application/vnd.apple.mpegurl')){aud.src=URL_HLS}
+    else throw new Error('Pelayar tidak menyokong HLS');
+    await aud.play();
+    msg.textContent='Tekan butang untuk berhenti.';
+    if('mediaSession' in navigator){
+      navigator.mediaSession.metadata=new MediaMetadata({title:'Siaran langsung MADAH',artist:'Madrasah Dar Al-Hadith',artwork:[{src:'ikon-512.png',sizes:'512x512',type:'image/png'}]});
+      navigator.mediaSession.setActionHandler('pause',()=>henti(false));
+      navigator.mediaSession.setActionHandler('stop',()=>henti(false));
+      navigator.mediaSession.setActionHandler('play',()=>{if(!main)mula()});
+    }
+  }catch(e){console.warn('siaran',e);henti(true)}
+}
+btn.addEventListener('click',()=>main?henti(false):mula());
+aud.addEventListener('error',()=>{if(main&&!hls)henti(true)});
+aud.addEventListener('ended',()=>{if(main)henti(true)});
+$('volin').addEventListener('input',e=>{aud.volume=+e.target.value});
+papar();semak();jadual();
+
+// Butang "Pasang" (Android Chrome)
+let tawar=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();tawar=e;$('pasang').hidden=false});
+$('pasang').addEventListener('click',async()=>{if(!tawar)return;tawar.prompt();await tawar.userChoice;tawar=null;$('pasang').hidden=true});
+addEventListener('appinstalled',()=>{$('pasang').hidden=true});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
