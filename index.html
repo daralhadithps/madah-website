@@ -55,8 +55,8 @@ nav a:hover{color:var(--goldt);background:var(--alt)}
 .hero h1{font-size:clamp(40px,5.4vw,62px);margin:6px 0 18px}
 .hero p{font-size:20px;color:#ece6da;max-width:46ch;margin:0 0 28px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.next{display:inline-block;align-self:flex-start;margin-top:28px;background:rgba(0,0,0,.6);border:1px solid var(--gold);border-radius:14px;padding:14px 20px}
-.next small{color:var(--gold2);display:block;font-size:14px}.next b{font-family:Montserrat;display:block;font-size:18px;margin:2px 0}
+.next{display:inline-block;align-self:flex-start;margin-top:28px;background:rgba(255,255,255,.92);color:var(--ink);border:1px solid var(--gold);border-radius:14px;padding:14px 20px}
+.next small{color:var(--goldt);display:block;font-size:14px}.next b{font-family:Montserrat;display:block;font-size:18px;margin:2px 0}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .quick a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.08)}
 .quick a:hover{border-color:var(--gold)}
@@ -128,7 +128,9 @@ footer a{text-decoration:none;color:var(--ink)}footer a:hover{color:var(--goldt)
 @media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}
 
 .hero{background:#111 url(img/hero.jpg) center/cover no-repeat}
-.hero::after{background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.3))}
+.hero::after{background:linear-gradient(90deg,rgba(18,40,52,.66) 0%,rgba(18,40,52,.45) 55%,rgba(18,40,52,.12))}
+.hero .ar,.hero h1,.hero p,.hero .btn.line{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.45)}
+@media(max-width:700px){.hero::after{background:rgba(18,40,52,.55)}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
 .steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
 .steps b{display:block;font:600 22px Montserrat,system-ui,sans-serif;color:var(--gold)}
@@ -467,7 +469,7 @@ const K=[
   ppl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.n;sel.value=who;const d=days.find(d=>K.some(k=>k[0]===d&&k[3]===who&&d===day))||days.find(d=>K.some(k=>k[0]===d&&k[3]===who));day=d;draw();document.getElementById('kuliah').scrollIntoView()});
   const tday=K.filter(k=>k[0]===days[new Date().getDay()]);
   const nx=document.getElementById('nextinfo');
-  if(nx)nx.innerHTML=`<small>Kuliah hari ini</small><b>${tday.length} kuliah di ${new Set(tday.map(k=>k[6])).size} masjid</b><a href="#kuliah" style="color:var(--gold2)">Lihat jadual hari ini</a>`;
+  if(nx)nx.innerHTML=`<small>Kuliah hari ini</small><b>${tday.length} kuliah di ${new Set(tday.map(k=>k[6])).size} masjid</b><a href="#kuliah" style="color:var(--goldt)">Lihat jadual hari ini</a>`;
   const pr=[['Subuh','06:06'],['Syuruk','07:24'],['Zohor','13:17'],['Asar','16:39'],['Maghrib','19:09'],['Isyak','20:24']];
   const now=new Date(),m=now.getHours()*60+now.getMinutes();
   const on=pr.findIndex(([,x])=>{const[h,mm]=x.split(':');return h*60+ +mm>m});
