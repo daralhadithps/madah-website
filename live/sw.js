@@ -1,8 +1,8 @@
 /* MADAH Live: simpan fail aplikasi supaya cepat dibuka.
    Siaran (fail .m3u8/.mp4 dari pelayan live) tidak disimpan, sentiasa terus dari internet.
    Tukar VERSI setiap kali fail aplikasi diubah. */
-const VERSI='madah-live-3';
-const FAIL=['./','index.html','manifest.webmanifest','ikon-192.png','ikon-512.png','../logo.png','hls.light.min.js'];
+const VERSI='madah-live-4';
+const FAIL=['./','index.html','manifest.webmanifest','ikon-192.png','ikon-512.png','../logo.png','hls.light.min.js','madah-tv.js'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSI).then(c=>c.addAll(FAIL)).then(()=>self.skipWaiting()));
