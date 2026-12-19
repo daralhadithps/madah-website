@@ -254,6 +254,7 @@ a[href^="https://wa.me"],a[href^="tel:"]{unicode-bidi:isolate;direction:ltr;disp
 .lv[data-s=on] .lvst::before{background:#fff;animation:lvdot 1.4s ease-in-out infinite}
 @keyframes lvdot{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.lv[data-s=on] .lvst::before{animation:none}}
+.lv .lvt p.lvbil{font-weight:600;color:var(--goldt)}
 .lvnext{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 .lvnext small{display:block;color:var(--goldt);font-weight:600;font-size:14px}
 .lvbar{display:flex;align-items:center;gap:10px;margin-top:12px}
@@ -298,6 +299,7 @@ a[href^="https://wa.me"],a[href^="tel:"]{unicode-bidi:isolate;direction:ltr;disp
       <span class="lvst" id="lvst">Tiada siaran</span>
       <b id="lvtitle">Tiada siaran langsung sekarang</b>
       <p id="lvmsg">Pemain ini akan aktif sendiri apabila siaran bermula.</p>
+      <p class="lvbil" id="lvbil" hidden>🎧 <b id="lvbiln"></b> <span>orang sedang mendengar</span></p>
       <div class="lvbar" id="lvbar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="lvvol" min="0" max="1" step="0.05" value="1" aria-label="Kelantangan"></div>
       <div class="lvnext" id="lvnext" hidden><small>Siaran seterusnya</small><span id="lvnextt"></span></div>
     </div>
@@ -684,6 +686,19 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
   const box=$('lv'),btn=$('lvplay'),aud=$('lvaud'),st=$('lvst'),title=$('lvtitle'),msg=$('lvmsg'),bar=$('lvbar'),vol=$('lvvol'),nx=$('lvnext');
   const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_STOP='<rect x="6" y="6" width="12" height="12" rx="1.5"/>';
   let live=false,main=false,hls=null,timer=null;
+  // Bilangan pendengar: semasa mendengar, hantar isyarat setiap 15 saat dengan nombor rawak (tiada data peribadi).
+  const URL_KIRA=PELAYAN_LIVE?`https://${PELAYAN_LIVE}/pendengar`:'';
+  const ID_DENGAR=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,'');
+  let bil=null,tIsy=null;
+  async function kira(q=''){
+    let n=null;
+    try{const r=await fetch(URL_KIRA+q,{cache:'no-store'});if(r.ok)n=(await r.json()).pendengar}catch(e){/* pelayan tiada pengira */}
+    bil=Number.isInteger(n)?n:null;paparBil();
+  }
+  function paparBil(){const b=$('lvbil');b.hidden=!(live||main)||!bil;if(bil)$('lvbiln').textContent=bil.toLocaleString()}
+  function mulaIsy(){if(tIsy||!URL_KIRA)return;const h=()=>kira(`?id=${ID_DENGAR}`);h();tIsy=setInterval(h,15000)}
+  function hentiIsy(){if(!tIsy)return;clearInterval(tIsy);tIsy=null;navigator.sendBeacon?.(`${URL_KIRA}?id=${ID_DENGAR}&keluar=1`)}
+  addEventListener('pagehide',()=>{if(tIsy)navigator.sendBeacon?.(`${URL_KIRA}?id=${ID_DENGAR}&keluar=1`)});
   // Tukar teks dengan nod baharu supaya terjemahan (i18n.js) ikut berubah
   const txt=(el,t)=>{if(el.dataset.t!==t){el.dataset.t=t;el.textContent=t}};
 
@@ -718,6 +733,7 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
       const k=seterusnya();nx.hidden=!k;
       if(k)txt($('lvnextt'),`${k[0]} · Waktu ${k[1]} · ${k[2]} · ${k[3]} · ${k[6]}`);
     }
+    paparBil();
   }
   // Ada siaran jika senarai main HLS boleh dibaca (pelayan beri 404 bila tiada siaran)
   async function semak(){
@@ -725,6 +741,7 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
     let ada=false;
     try{ada=(await fetch(URL_HLS,{cache:'no-store'})).ok}catch(e){/* pelayan tidak dapat dicapai: anggap tiada siaran */}
     if(ada!==live){live=ada;papar()}
+    if(live)kira();
   }
   // Semak setiap 30 saat, hanya ketika halaman sedang dibuka
   function jadual(){clearInterval(timer);if(!document.hidden)timer=setInterval(semak,30000)}
@@ -732,6 +749,7 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
 
   const muat=()=>window.Hls?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=HLS_JS;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
   function henti(putus){
+    hentiIsy();
     if(hls){hls.destroy();hls=null}
     aud.pause();aud.removeAttribute('src');aud.load();
     main=false;if(putus)live=false;papar();if(putus)semak();
@@ -748,6 +766,7 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
       else throw new Error('Pelayar tidak menyokong HLS');
       await aud.play();
       txt(msg,'Tekan butang untuk berhenti.');
+      mulaIsy();
     }catch(e){console.warn('siaran',e);henti(true)}
   }
   btn.addEventListener('click',()=>main?henti(false):mula());

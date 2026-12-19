@@ -36,6 +36,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 2
 .play:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 h1{margin:0;font-size:22px;line-height:1.3}
 #msg{margin:0;color:var(--mute)}
+.bil{margin:8px 0 0;font-weight:600;color:#d61f26}
 .vol{display:flex;align-items:center;gap:10px;width:100%;max-width:280px}
 .vol[hidden]{display:none}
 .vol svg{width:22px;height:22px;color:var(--teal);flex:none}
@@ -68,6 +69,7 @@ footer a{color:var(--teal)}
     <button type="button" class="play" id="play" aria-label="Dengar siaran langsung" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     <h1 id="title">Tiada siaran langsung sekarang</h1>
     <p id="msg">Butang akan aktif sendiri apabila siaran bermula.</p>
+    <p class="bil" id="bil" hidden>🎧 <b id="biln"></b> orang sedang mendengar</p>
     <div class="vol" id="vol" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="volin" min="0" max="1" step="0.05" value="1" aria-label="Kelantangan"></div>
   </div>
   <div class="card" id="next" hidden><small>Siaran seterusnya</small><b id="nextb"></b><span id="nexts"></span></div>
@@ -102,6 +104,19 @@ const $=id=>document.getElementById(id);
 const app=$('app'),btn=$('play'),aud=$('aud'),st=$('st'),title=$('title'),msg=$('msg'),vol=$('vol'),nx=$('next');
 const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_STOP='<rect x="6" y="6" width="12" height="12" rx="1.5"/>';
 let live=false,main=false,hls=null,timer=null;
+// Bilangan pendengar: semasa mendengar, hantar isyarat setiap 15 saat dengan nombor rawak (tiada data peribadi).
+const URL_KIRA=`https://${PELAYAN_LIVE}/pendengar`;
+const ID_DENGAR=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,'');
+let bil=null,tIsy=null;
+async function kira(q=''){
+  let n=null;
+  try{const r=await fetch(URL_KIRA+q,{cache:'no-store'});if(r.ok)n=(await r.json()).pendengar}catch(e){/* pelayan tiada pengira */}
+  bil=Number.isInteger(n)?n:null;paparBil();
+}
+function paparBil(){$('bil').hidden=!(live||main)||!bil;if(bil)$('biln').textContent=bil.toLocaleString('ms-MY')}
+function mulaIsy(){if(tIsy)return;const h=()=>kira(`?id=${ID_DENGAR}`);h();tIsy=setInterval(h,15000)}
+function hentiIsy(){if(!tIsy)return;clearInterval(tIsy);tIsy=null;navigator.sendBeacon?.(`${URL_KIRA}?id=${ID_DENGAR}&keluar=1`)}
+addEventListener('pagehide',()=>{if(tIsy)navigator.sendBeacon?.(`${URL_KIRA}?id=${ID_DENGAR}&keluar=1`)});
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 $('jad').innerHTML=KULIAH.map(k=>`<li><b>${esc(k[0])} · Waktu ${esc(k[1])}</b>${esc(k[2])}: ${esc(k[4])}<br><span>${esc(k[3])} · ${esc(k[6])}, ${esc(k[7])}</span></li>`).join('');
@@ -136,6 +151,7 @@ function papar(){
     if(k){$('nextb').textContent=`${k[0]} · Waktu ${k[1]} · ${k[2]}`;$('nexts').textContent=`${k[3]} · ${k[6]}, ${k[7]}`}
   }
   if('mediaSession' in navigator)navigator.mediaSession.playbackState=main?'playing':'none';
+  paparBil();
 }
 // Ada siaran jika senarai main HLS boleh dibaca (pelayan beri 404 bila tiada siaran)
 async function semak(){
@@ -143,6 +159,7 @@ async function semak(){
   let ada=false;
   try{ada=(await fetch(URL_HLS,{cache:'no-store'})).ok}catch(e){/* tiada internet atau pelayan tutup */}
   if(ada!==live){live=ada;papar()}
+  if(live)kira();
 }
 // Semak setiap 20 saat ketika aplikasi dibuka sahaja
 function jadual(){clearInterval(timer);if(!document.hidden)timer=setInterval(semak,20000)}
@@ -151,6 +168,7 @@ addEventListener('online',semak);
 
 const muat=()=>window.Hls?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=HLS_JS;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 function henti(putus){
+  hentiIsy();
   if(hls){hls.destroy();hls=null}
   aud.pause();aud.removeAttribute('src');aud.load();
   main=false;if(putus)live=false;papar();if(putus)semak();
@@ -167,6 +185,7 @@ async function mula(){
     else throw new Error('Pelayar tidak menyokong HLS');
     await aud.play();
     msg.textContent='Tekan butang untuk berhenti.';
+    mulaIsy();
     if('mediaSession' in navigator){
       navigator.mediaSession.metadata=new MediaMetadata({title:'Siaran langsung MADAH',artist:'Madrasah Dar Al-Hadith',artwork:[{src:'ikon-512.png',sizes:'512x512',type:'image/png'}]});
       navigator.mediaSession.setActionHandler('pause',()=>henti(false));
