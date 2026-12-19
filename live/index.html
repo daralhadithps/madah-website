@@ -88,6 +88,7 @@ footer a{color:var(--teal)}
 
 <footer><a href="../">Laman web MADAH</a></footer>
 
+<script src="madah-tv.js"></script>
 <script>
 /* Alamat pelayan siaran (tanpa https://). Mesti sama dengan PELAYAN_LIVE dalam ../index.html */
 const PELAYAN_LIVE='madahlive.duckdns.org';
@@ -136,7 +137,7 @@ async function muatPlaylist(){
     if(!r.ok)return;
     playlist=sahPl((await r.json())[0]?.nilai||'');
     localStorage.setItem('madah-playlist',playlist);
-    papar();
+    papar();MadahTV.muat(PELAYAN_LIVE,playlist);
   }catch(e){/* tiada internet: guna simpanan */}
 }
 function paparRak(){
@@ -144,14 +145,21 @@ function paparRak(){
   $('rak').hidden=!tunjuk;
   if(!tunjuk&&rakMain)tutupRak();
 }
-function mainRak(){
-  rakMain=true;
-  $('rakv').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(playlist)}&autoplay=1&playsinline=1" title="MADAH TV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  $('rakp').hidden=true;$('rakb').textContent='■ Tutup MADAH TV';$('rakb').className='o';
+// MADAH TV seperti saluran TV: semua penonton nampak video yang sama pada saat yang sama.
+// Jika senarai tempoh video tidak dapat dibaca dari pelayan, mainkan playlist dari awal seperti biasa.
+async function mainRak(){
+  rakMain=true;$('rakb').disabled=true;
+  await MadahTV.muat(PELAYAN_LIVE,playlist);
+  $('rakb').disabled=false;
+  if(!rakMain)return;
+  const tv=MadahTV.sedia();
+  $('rakv').innerHTML=`<iframe src="${esc(tv?MadahTV.url():`https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(playlist)}&autoplay=1&playsinline=1`)}" title="MADAH TV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  $('rakp').textContent=tv?'Sedang ditayangkan: '+MadahTV.tajuk():'';$('rakp').hidden=!tv;
+  if(tv)MadahTV.ikat($('rakv').firstChild,t=>{$('rakp').textContent='Sedang ditayangkan: '+t});$('rakb').textContent='■ Tutup MADAH TV';$('rakb').className='o';
 }
 function tutupRak(){
-  rakMain=false;$('rakv').innerHTML='';
-  $('rakp').hidden=false;$('rakb').textContent='▶ Tonton MADAH TV';$('rakb').className='';
+  rakMain=false;MadahTV.lepas();$('rakv').innerHTML='';
+  $('rakp').textContent='Tonton MADAH TV sementara menunggu siaran langsung seterusnya.';$('rakp').hidden=false;$('rakb').textContent='▶ Tonton MADAH TV';$('rakb').className='';
 }
 $('rakb').addEventListener('click',()=>rakMain?tutupRak():mainRak());
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
