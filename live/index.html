@@ -50,9 +50,12 @@ h1{margin:0;font-size:22px;line-height:1.3}
 .rak[hidden]{display:none}
 .rak small{display:block;color:var(--teal);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .rak p{margin:0 0 12px;color:var(--mute);font-size:15px}
-.rak iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#072a33;margin-bottom:12px}
+.rak iframe,.rak video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#072a33;margin-bottom:12px}
 .rak button{border:0;background:var(--teal);color:#fff;font:700 16px system-ui,sans-serif;padding:11px 22px;border-radius:999px;cursor:pointer}
 .rak button.o{background:#e4e8ea;color:var(--ink)}
+.rak b{display:block;margin:0 0 4px}
+.rak .tvk{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.rak .tvk button{background:#e4e8ea;color:var(--ink);font-size:14px;padding:8px 16px}
 .jad{width:100%}
 .jad summary{cursor:pointer;color:var(--teal);font-weight:600;padding:6px 0}
 .jad ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
@@ -130,25 +133,57 @@ addEventListener('pagehide',()=>{if(tIsy)navigator.sendBeacon?.(`${URL_KIRA}?id=
 const SB_URL='https://jfhrruquvsugftscjtpl.supabase.co',SB_KEY='sb_publishable_kIS9CtShYJgWnz8tPBkHEQ_ffgyYmUx';
 const sahPl=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,64}$/.test(x.trim())?x.trim():'';
 let playlist=sahPl(localStorage.getItem('madah-playlist')||''),rakMain=false;
+// MADAH TV tanpa iklan: video madrasah sendiri (Cloudflare R2), senarai dan susunan diurus dalam aplikasi MADAH (Portal > MADAH TV).
+// Jika senarai kosong, playlist YouTube di atas digunakan.
+const URL_TV='https://madah-app.daralhadith-ps.workers.dev/tv/';
+const sahTv=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.fail==='string'&&typeof x.tajuk==='string'):[];
+let tv=[],tvI=0;
+try{tv=sahTv(JSON.parse(localStorage.getItem('madah-tv-senarai')||'[]'))}catch(e){}
+const hdrSB={headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},cache:'no-store'};
 async function muatPlaylist(){
   try{
-    const r=await fetch(`${SB_URL}/rest/v1/tetapan?select=nilai&kunci=eq.youtube_playlist_id`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},cache:'no-store'});
-    if(!r.ok)return;
-    playlist=sahPl((await r.json())[0]?.nilai||'');
-    localStorage.setItem('madah-playlist',playlist);
-    papar();
+    const r=await fetch(`${SB_URL}/rest/v1/tetapan?select=nilai&kunci=eq.youtube_playlist_id`,hdrSB);
+    if(r.ok){playlist=sahPl((await r.json())[0]?.nilai||'');localStorage.setItem('madah-playlist',playlist)}
   }catch(e){/* tiada internet: guna simpanan */}
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/madah_tv?select=tajuk,fail&aktif=eq.true&order=susunan.asc,id.asc`,hdrSB);
+    if(r.ok){
+      const baru=sahTv(await r.json()),kini=tv[tvI]?.fail;
+      tv=baru;localStorage.setItem('madah-tv-senarai',JSON.stringify(tv));
+      tvI=Math.max(0,tv.findIndex(x=>x.fail===kini));
+    }
+  }catch(e){/* jadual belum dipasang atau tiada internet */}
+  papar();
 }
 function paparRak(){
-  const tunjuk=!!playlist&&!live&&!main;
+  const tunjuk=(tv.length>0||!!playlist)&&!live&&!main;
   $('rak').hidden=!tunjuk;
   if(!tunjuk&&rakMain)tutupRak();
 }
 function mainRak(){
   rakMain=true;
+  if(tv.length)return mainTv();
   $('rakv').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(playlist)}&autoplay=1&playsinline=1" title="MADAH TV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   $('rakp').hidden=true;$('rakb').textContent='■ Tutup MADAH TV';$('rakb').className='o';
 }
+// Main video sendiri ikut susunan, terus ke video seterusnya bila tamat, ulang dari awal selepas video terakhir
+let tvRalat=0;
+function mainTv(){
+  const x=tv[tvI]||tv[0];tvI=tv.indexOf(x);
+  $('rakv').innerHTML=`<video id="tvv" controls playsinline autoplay preload="auto" poster="../logo.png"></video><b id="tvt"></b>${tv.length>1?'<div class="tvk"><button type="button" id="tvsb">‹ Sebelum</button><button type="button" id="tvst">Seterusnya ›</button></div>':''}`;
+  const v=$('tvv');
+  $('tvt').textContent=`${x.tajuk} (${tvI+1}/${tv.length})`;
+  v.src=URL_TV+encodeURIComponent(x.fail);
+  v.addEventListener('playing',()=>{tvRalat=0});
+  v.addEventListener('ended',()=>langkahTv(1));
+  v.addEventListener('error',()=>{if(++tvRalat<tv.length)langkahTv(1)});
+  $('tvsb')?.addEventListener('click',()=>langkahTv(-1));
+  $('tvst')?.addEventListener('click',()=>langkahTv(1));
+  v.play().catch(()=>{});
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:x.tajuk,artist:'MADAH TV',artwork:[{src:'ikon-512.png',sizes:'512x512',type:'image/png'}]});
+  $('rakp').hidden=true;$('rakb').textContent='■ Tutup MADAH TV';$('rakb').className='o';
+}
+function langkahTv(n){if(!rakMain||!tv.length)return;tvI=(tvI+n+tv.length)%tv.length;mainTv()}
 function tutupRak(){
   rakMain=false;$('rakv').innerHTML='';
   $('rakp').hidden=false;$('rakb').textContent='▶ Tonton MADAH TV';$('rakb').className='';
