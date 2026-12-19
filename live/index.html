@@ -46,6 +46,13 @@ h1{margin:0;font-size:22px;line-height:1.3}
 .card small{display:block;color:var(--teal);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .card b{display:block;font-size:17px}
 .card span{display:block;color:var(--mute);font-size:15px}
+.rak{width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:center}
+.rak[hidden]{display:none}
+.rak small{display:block;color:var(--teal);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.rak p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.rak iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#072a33;margin-bottom:12px}
+.rak button{border:0;background:var(--teal);color:#fff;font:700 16px system-ui,sans-serif;padding:11px 22px;border-radius:999px;cursor:pointer}
+.rak button.o{background:#e4e8ea;color:var(--ink)}
 .jad{width:100%}
 .jad summary{cursor:pointer;color:var(--teal);font-weight:600;padding:6px 0}
 .jad ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
@@ -72,6 +79,7 @@ footer a{color:var(--teal)}
     <p class="bil" id="bil" hidden>🎧 <b id="biln"></b> orang sedang mendengar</p>
     <div class="vol" id="vol" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="volin" min="0" max="1" step="0.05" value="1" aria-label="Kelantangan"></div>
   </div>
+  <div class="rak" id="rak" hidden><small>MADAH TV</small><div id="rakv"></div><p id="rakp">Tonton MADAH TV sementara menunggu siaran langsung seterusnya.</p><button type="button" id="rakb">▶ Tonton MADAH TV</button></div>
   <div class="card" id="next" hidden><small>Siaran seterusnya</small><b id="nextb"></b><span id="nexts"></span></div>
   <button type="button" class="pasang" id="pasang" hidden>Pasang di skrin utama</button>
   <details class="jad"><summary>Jadual siaran langsung mingguan</summary><ul id="jad"></ul></details>
@@ -117,6 +125,35 @@ function paparBil(){$('bil').hidden=!(live||main)||!bil;if(bil)$('biln').textCon
 function mulaIsy(){if(tIsy)return;const h=()=>kira(`?id=${ID_DENGAR}`);h();tIsy=setInterval(h,15000)}
 function hentiIsy(){if(!tIsy)return;clearInterval(tIsy);tIsy=null;navigator.sendBeacon?.(`${URL_KIRA}?id=${ID_DENGAR}&keluar=1`)}
 addEventListener('pagehide',()=>{if(tIsy)navigator.sendBeacon?.(`${URL_KIRA}?id=${ID_DENGAR}&keluar=1`)});
+// Playlist rakaman YouTube: ID yang sama dengan "ID playlist rakaman" dalam aplikasi MADAH (Portal > Tetapan).
+// Dibaca terus dari pangkalan data aplikasi (bacaan awam), jadi pentadbir hanya tukar di satu tempat.
+const SB_URL='https://jfhrruquvsugftscjtpl.supabase.co',SB_KEY='sb_publishable_kIS9CtShYJgWnz8tPBkHEQ_ffgyYmUx';
+const sahPl=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,64}$/.test(x.trim())?x.trim():'';
+let playlist=sahPl(localStorage.getItem('madah-playlist')||''),rakMain=false;
+async function muatPlaylist(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/tetapan?select=nilai&kunci=eq.youtube_playlist_id`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},cache:'no-store'});
+    if(!r.ok)return;
+    playlist=sahPl((await r.json())[0]?.nilai||'');
+    localStorage.setItem('madah-playlist',playlist);
+    papar();
+  }catch(e){/* tiada internet: guna simpanan */}
+}
+function paparRak(){
+  const tunjuk=!!playlist&&!live&&!main;
+  $('rak').hidden=!tunjuk;
+  if(!tunjuk&&rakMain)tutupRak();
+}
+function mainRak(){
+  rakMain=true;
+  $('rakv').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(playlist)}&autoplay=1&playsinline=1" title="MADAH TV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  $('rakp').hidden=true;$('rakb').textContent='■ Tutup MADAH TV';$('rakb').className='o';
+}
+function tutupRak(){
+  rakMain=false;$('rakv').innerHTML='';
+  $('rakp').hidden=false;$('rakb').textContent='▶ Tonton MADAH TV';$('rakb').className='';
+}
+$('rakb').addEventListener('click',()=>rakMain?tutupRak():mainRak());
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 $('jad').innerHTML=KULIAH.map(k=>`<li><b>${esc(k[0])} · Waktu ${esc(k[1])}</b>${esc(k[2])}: ${esc(k[4])}<br><span>${esc(k[3])} · ${esc(k[6])}, ${esc(k[7])}</span></li>`).join('');
@@ -151,6 +188,7 @@ function papar(){
     if(k){$('nextb').textContent=`${k[0]} · Waktu ${k[1]} · ${k[2]}`;$('nexts').textContent=`${k[3]} · ${k[6]}, ${k[7]}`}
   }
   if('mediaSession' in navigator)navigator.mediaSession.playbackState=main?'playing':'none';
+  paparRak();
   paparBil();
 }
 // Ada siaran jika senarai main HLS boleh dibaca (pelayan beri 404 bila tiada siaran)
@@ -158,7 +196,12 @@ async function semak(){
   if(main)return;
   let ada=false;
   try{ada=(await fetch(URL_HLS,{cache:'no-store'})).ok}catch(e){/* tiada internet atau pelayan tutup */}
-  if(ada!==live){live=ada;papar()}
+  if(ada!==live){
+    // Siaran bermula semasa rakaman dimainkan: terus tukar ke siaran langsung
+    const tukar=ada&&rakMain;
+    live=ada;papar();
+    if(tukar){mula();msg.textContent='Siaran langsung telah bermula.'}
+  }
   if(live)kira();
 }
 // Semak setiap 20 saat ketika aplikasi dibuka sahaja
@@ -198,7 +241,7 @@ btn.addEventListener('click',()=>main?henti(false):mula());
 aud.addEventListener('error',()=>{if(main&&!hls)henti(true)});
 aud.addEventListener('ended',()=>{if(main)henti(true)});
 $('volin').addEventListener('input',e=>{aud.volume=+e.target.value});
-papar();semak();jadual();
+papar();semak();jadual();muatPlaylist();
 
 // Butang "Pasang" (Android Chrome)
 let tawar=null;
