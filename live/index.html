@@ -95,9 +95,10 @@ const PELAYAN_LIVE='madahlive.duckdns.org';
 const URL_HLS=`https://${PELAYAN_LIVE}/live/madah/index.m3u8`;
 const HLS_JS='hls.light.min.js'; // hls.js 1.7.5 (lesen Apache-2.0)
 
-/* Kuliah bertanda LIVE (salinan dari jadual kuliah di ../index.html).
+/* Jadual asal, digunakan hanya jika pangkalan data aplikasi belum pernah dapat dibaca (lihat muatKuliah).
+   Pentadbir mengubah kelas live dalam aplikasi MADAH: Portal > Kelas > Kelas umum.
    [hari, waktu, bidang, ustaz, kitab, kekerapan, masjid, tempat] */
-const KULIAH=[
+let KULIAH=[
 ['Ahad','Subuh','Tafsir Al-Quran','Ust. Abu Uwais Auzaie','Tafsir Juzuk 27','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar'],
 ['Ahad','Maghrib','Penyucian Jiwa','Ust. Abu Ahmad Shahir','Riyāḍ aṣ-Ṣāliḥīn','Setiap minggu','Masjid Al-Mubarak','Tasoh, Padang Besar'],
 ['Selasa','Maghrib','Zikir','Ust. Abu Uwais Auzaie','Ḥiṣn al-Muslim','Setiap minggu','Masjid Jabal Al-A‘la','Kampung Melayu, Batu 15, Padang Besar'],
@@ -107,7 +108,7 @@ const KULIAH=[
 ['Sabtu','Maghrib','Aqidah','Ust. Abu Uwais Auzaie','Nama-Nama Allah','Setiap minggu','Masjid Al-Syakirin','Oran, Mata Ayer'],
 ['Sabtu','Isyak','Tauhid','Ust. Abu Hammad Fawwaz','Kenali Tuhanmu, Sebagaimana Diwahyukan','Setiap minggu','Masjid Sirajuddin','Padang Pauh, Kangar']
 ];
-const WAKTU={Subuh:[6,15],Maghrib:[19,30],Isyak:[21,0]},HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const WAKTU={Subuh:[6,15],Pagi:[9,0],Zohor:[13,30],Asar:[17,0],Maghrib:[19,30],Isyak:[21,0]},HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 
 const $=id=>document.getElementById(id);
 const app=$('app'),btn=$('play'),aud=$('aud'),st=$('st'),title=$('title'),msg=$('msg'),vol=$('vol'),nx=$('next');
@@ -203,12 +204,28 @@ function tutupRak(){
 $('rakb').addEventListener('click',()=>rakMain?tutupRak():mainRak());
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-$('jad').innerHTML=KULIAH.map(k=>`<li><b>${esc(k[0])} · Waktu ${esc(k[1])}</b>${esc(k[2])}: ${esc(k[4])}<br><span>${esc(k[3])} · ${esc(k[6])}, ${esc(k[7])}</span></li>`).join('');
+const jamMs=t=>{const [h,m]=t.split(':').map(Number);return `${h%12||12}.${String(m).padStart(2,'0')} ${h<12?'pagi':h<14?'tengah hari':h<19?'petang':'malam'}`};
+const masa=k=>`${k[0]} · Waktu ${k[1]}${k[8]?' · '+jamMs(k[8]):''}`,tempat=k=>[k[3],[k[6],k[7]].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+function paparJadual(){
+  $('jad').innerHTML=KULIAH.map(k=>`<li><b>${esc(masa(k))}</b>${esc([k[2],k[4]].filter(Boolean).join(': '))}<br><span>${esc(tempat(k))}</span></li>`).join('')||'<li>Tiada jadual siaran buat masa ini.</li>';
+}
+// Kelas umum yang dihidupkan Live dalam aplikasi MADAH. live===undefined: pangkalan data sebelum migrasi 09, semuanya live.
+const keKuliah=a=>a.filter(x=>x.live!==false&&HARI[x.hari]).map(x=>[HARI[x.hari],x.waktu||'',x.subjek||'',x.ustaz||'',x.kitab||'','',x.lokasi||'','',/^\d\d:\d\d/.test(x.mula||'')?x.mula.slice(0,5):''])
+  .sort((a,b)=>HARI.indexOf(a[0])-HARI.indexOf(b[0])||Object.keys(WAKTU).indexOf(a[1])-Object.keys(WAKTU).indexOf(b[1])||a[8].localeCompare(b[8]));
+try{const a=JSON.parse(localStorage.getItem('madah-kuliah')||'null');if(Array.isArray(a))KULIAH=keKuliah(a)}catch(e){}
+paparJadual();
+async function muatKuliah(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/kuliah_live?select=*&aktif=eq.true`,hdrSB);if(!r.ok)return;
+    const a=await r.json();KULIAH=keKuliah(a);localStorage.setItem('madah-kuliah',JSON.stringify(a));
+    paparJadual();papar();
+  }catch(e){/* tiada internet: guna simpanan */}
+}
 
 function seterusnya(){
   const now=new Date();let best=null,bd=Infinity;
   for(const k of KULIAH){
-    const w=WAKTU[k[1]];if(!w)continue;
+    const w=k[8]?k[8].split(':').map(Number):WAKTU[k[1]];if(!w)continue;
     const t=new Date(now);t.setDate(now.getDate()+(HARI.indexOf(k[0])-now.getDay()+7)%7);t.setHours(w[0],w[1],0,0);
     if(t<now)t.setDate(t.getDate()+7);
     if(t-now<bd){bd=t-now;best=k}
@@ -232,7 +249,7 @@ function papar(){
     title.textContent='Tiada siaran langsung sekarang';
     msg.textContent='Butang akan aktif sendiri apabila siaran bermula.';
     const k=seterusnya();nx.hidden=!k;
-    if(k){$('nextb').textContent=`${k[0]} · Waktu ${k[1]} · ${k[2]}`;$('nexts').textContent=`${k[3]} · ${k[6]}, ${k[7]}`}
+    if(k){$('nextb').textContent=`${masa(k)} · ${k[2]}`;$('nexts').textContent=tempat(k)}
   }
   if('mediaSession' in navigator)navigator.mediaSession.playbackState=main?'playing':'none';
   paparRak();
@@ -253,7 +270,7 @@ async function semak(){
 }
 // Semak setiap 20 saat ketika aplikasi dibuka sahaja
 function jadual(){clearInterval(timer);if(!document.hidden)timer=setInterval(semak,20000)}
-document.addEventListener('visibilitychange',()=>{jadual();if(!document.hidden){semak();papar()}});
+document.addEventListener('visibilitychange',()=>{jadual();if(!document.hidden){semak();papar();muatKuliah()}});
 addEventListener('online',semak);
 
 const muat=()=>window.Hls?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=HLS_JS;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -288,7 +305,7 @@ btn.addEventListener('click',()=>main?henti(false):mula());
 aud.addEventListener('error',()=>{if(main&&!hls)henti(true)});
 aud.addEventListener('ended',()=>{if(main)henti(true)});
 $('volin').addEventListener('input',e=>{aud.volume=+e.target.value});
-papar();semak();jadual();muatPlaylist();selarasJam();
+papar();semak();jadual();muatPlaylist();muatKuliah();selarasJam();
 
 // Butang "Pasang" (Android Chrome)
 let tawar=null;

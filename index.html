@@ -702,12 +702,22 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
   // Tukar teks dengan nod baharu supaya terjemahan (i18n.js) ikut berubah
   const txt=(el,t)=>{if(el.dataset.t!==t){el.dataset.t=t;el.textContent=t}};
 
-  // Kuliah LIVE seterusnya, diambil dari jadual kuliah laman ini
-  const WAKTU={Subuh:[6,15],Maghrib:[19,30],Isyak:[21,0]},HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+  // Kuliah LIVE seterusnya: kelas umum yang dihidupkan Live dalam aplikasi MADAH (Portal > Kelas > Kelas umum).
+  // Jika pangkalan data aplikasi tidak dapat dibaca, guna kuliah bertanda LIVE dalam jadual laman ini.
+  const SB_URL='https://jfhrruquvsugftscjtpl.supabase.co',SB_KEY='sb_publishable_kIS9CtShYJgWnz8tPBkHEQ_ffgyYmUx';
+  let kelasLive=null;
+  async function muatKelas(){
+    try{
+      const r=await fetch(`${SB_URL}/rest/v1/kuliah_live?select=*&aktif=eq.true`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},cache:'no-store'});if(!r.ok)return;
+      kelasLive=(await r.json()).filter(x=>x.live!==false&&HARI[x.hari]).map(x=>[HARI[x.hari],x.waktu,x.subjek,x.ustaz,x.kitab,'',(x.lokasi||'').split(',')[0],'','',1,/^\d\d:\d\d/.test(x.mula||'')?x.mula.slice(0,5):'']);
+      papar();
+    }catch(e){/* guna jadual laman ini */}
+  }
+  const WAKTU={Subuh:[6,15],Pagi:[9,0],Zohor:[13,30],Asar:[17,0],Maghrib:[19,30],Isyak:[21,0]},HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
   function seterusnya(){
     const now=new Date();let best=null,bd=Infinity;
-    for(const k of (window.MADAH_KULIAH||[])){
-      const w=WAKTU[k[1]];if(!k[9]||!w)continue;
+    for(const k of (kelasLive||window.MADAH_KULIAH||[])){
+      const w=k[10]?k[10].split(':').map(Number):WAKTU[k[1]];if(!k[9]||!w)continue;
       const t=new Date(now);t.setDate(now.getDate()+(HARI.indexOf(k[0])-now.getDay()+7)%7);t.setHours(w[0],w[1],0,0);
       if(t<now)t.setDate(t.getDate()+7);
       if(t-now<bd){bd=t-now;best=k}
@@ -731,7 +741,7 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
       txt(title,'Tiada siaran langsung sekarang');
       txt(msg,'Pemain ini akan aktif sendiri apabila siaran bermula.');
       const k=seterusnya();nx.hidden=!k;
-      if(k)txt($('lvnextt'),`${k[0]} · Waktu ${k[1]} · ${k[2]} · ${k[3]} · ${k[6]}`);
+      if(k)txt($('lvnextt'),[k[0],`Waktu ${k[1]}`,k[2],k[3],k[6]].filter(Boolean).join(' · '));
     }
     paparBil();
   }
@@ -773,7 +783,7 @@ const PELAYAN_LIVE = 'madahlive.duckdns.org';
   aud.addEventListener('error',()=>{if(main&&!hls)henti(true)});
   aud.addEventListener('ended',()=>{if(main)henti(true)});
   vol.addEventListener('input',()=>{aud.volume=+vol.value});
-  papar();semak();jadual();
+  papar();semak();jadual();muatKelas();
 }
 </script>
 <script src="i18n.js"></script>
